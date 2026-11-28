@@ -63,6 +63,56 @@ const FAVICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 const ANALYTICS = `<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>`;
 
+// ---------- search engines and social previews ----------
+const SITE_NAME = 'Bushwalks around Mudgee';
+// schema.org structured data, so Google understands what each page is about.
+// "<" is escaped so text can never close the script tag.
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+// Open Graph and Twitter tags for link previews on Facebook, Messenger, WhatsApp, X etc.
+const socialTags = ({ type, url, title, description, image, imageAlt }) => `<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:locale" content="en_AU">
+<meta property="og:type" content="${type}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${image ? `<meta property="og:image" content="${esc(abs(image))}">
+${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">\n` : ''}<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}`;
+// The walk's start point (first point of its GPX route), for the place's map location.
+function gpxStart(gpx) {
+  const file = gpx && path.join(ROOT, gpx.replace(/^\//, ''));
+  if (!file || !fs.existsSync(file)) return null;
+  const m = /<(?:trkpt|rtept)\b[^>]*?lat="([^"]+)"[^>]*?lon="([^"]+)"/.exec(fs.readFileSync(file, 'utf8'));
+  return m ? { lat: +(+m[1]).toFixed(5), lon: +(+m[2]).toFixed(5) } : null;
+}
+const walkUrl = w => `${SITE_URL}/${w.slug}`;
+function walkLd(w) {
+  const start = gpxStart(w.map && w.map.gpx);
+  const images = [w.hero_image, ...(w.stops || []).map(s => s.image)].filter(Boolean).map(abs);
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: w.title, item: walkUrl(w) }
+        ]
+      },
+      {
+        '@type': 'TouristAttraction',
+        '@id': `${walkUrl(w)}#walk`,
+        name: w.title,
+        description: w.description || w.lede,
+        url: walkUrl(w),
+        image: [...new Set(images)],
+        ...(start ? { geo: { '@type': 'GeoCoordinates', latitude: start.lat, longitude: start.lon } } : {}),
+        containedInPlace: { '@type': 'Place', name: w.area ? `${w.area}, NSW` : 'Mudgee region, NSW' },
+        touristType: 'Bushwalkers'
+      }
+    ]
+  });
+}
+
 // ---------- route map ----------
 // With a GPX file: an interactive NSW topo map with Hide route, PDF and GPX buttons.
 // Without one: the static map image. Either way, download links for the files.
@@ -169,14 +219,11 @@ function walkPage(w) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(w.title)} | Bushwalks around Mudgee</title>
+<title>${esc(w.title)} | ${SITE_NAME}</title>
 <meta name="description" content="${esc(w.description)}">
-<link rel="canonical" href="${SITE_URL}/${esc(w.slug)}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="${SITE_URL}/${esc(w.slug)}">
-<meta property="og:title" content="${esc(w.title)}">
-<meta property="og:description" content="${esc(w.description)}">
-${w.hero_image ? `<meta property="og:image" content="${esc(abs(w.hero_image))}">` : ''}
+<link rel="canonical" href="${esc(walkUrl(w))}">
+${socialTags({ type: 'article', url: walkUrl(w), title: w.title, description: w.description, image: w.hero_image, imageAlt: w.hero_alt })}
+${walkLd(w)}
 ${FAVICONS}
 ${ANALYTICS}
 ${FONTS}
@@ -187,7 +234,7 @@ ${w.map && w.map.gpx ? LEAFLET_CSS : ''}
 
 <header class="hero">
   <a class="back" href="/">&larr; All walks</a>
-  <img src="${esc(w.hero_image)}" alt="${esc(w.hero_alt)}">
+  <img src="${esc(w.hero_image)}" alt="${esc(w.hero_alt)}" fetchpriority="high">
   <div class="hero-inner">
     <span class="eyebrow">${esc(w.area)}</span>
     <h1>${fancyTitle(w.title)}</h1>
@@ -294,7 +341,7 @@ ${w.map && w.map.gpx ? `${LEAFLET_JS}
 function homePage(site, walks) {
   const cards = walks.map(w => {
     const c = w.card || {};
-    return `<a class="walk reveal" href="/${esc(w.slug)}/">
+    return `<a class="walk reveal" href="/${esc(w.slug)}">
       <div class="pic">
         <img src="${esc(c.image || w.hero_image)}" alt="${esc(c.image_alt || w.hero_alt)}" loading="lazy">
         ${c.area_tag ? `<span class="area">${esc(c.area_tag)}</span>` : ''}
@@ -316,11 +363,18 @@ function homePage(site, walks) {
 <title>${esc(site.site_name)} around Mudgee, NSW | mawt.info</title>
 <meta name="description" content="${esc(site.meta_description)}">
 <link rel="canonical" href="${SITE_URL}/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${SITE_URL}/">
-<meta property="og:title" content="${esc(site.site_name)} around Mudgee, NSW">
-<meta property="og:description" content="${esc(site.meta_description)}">
-${site.hero_image ? `<meta property="og:image" content="${esc(abs(site.hero_image))}">` : ''}
+${socialTags({ type: 'website', url: `${SITE_URL}/`, title: `${site.site_name} around Mudgee, NSW`, description: site.meta_description, image: site.hero_image, imageAlt: site.hero_alt })}
+${jsonLd({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: 'en-AU', description: site.meta_description },
+    {
+      '@type': 'ItemList',
+      name: site.walks_heading || 'The walks',
+      itemListElement: walks.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: walkUrl(w) }))
+    }
+  ]
+})}
 ${FAVICONS}
 ${ANALYTICS}
 ${FONTS}
@@ -329,7 +383,7 @@ ${FONTS}
 <body>
 
 <header class="hero">
-  <img src="${esc(site.hero_image)}" alt="${esc(site.hero_alt)}">
+  <img src="${esc(site.hero_image)}" alt="${esc(site.hero_alt)}" fetchpriority="high">
   <div class="hero-inner">
     <span class="eyebrow">${esc(site.eyebrow)}</span>
     <h1>${esc(site.title_main)}<em>${esc(site.title_em)}</em></h1>
