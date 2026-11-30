@@ -112,8 +112,13 @@ const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el =
     const lines = [...xml.querySelectorAll('trkseg, rte')].map(pts).filter(l => l.length > 1);
     const route = L.featureGroup(lines.map(l => L.polyline(l, { color: '#c4672d', weight: 5, opacity: .9 })));
     if (lines.length) L.circleMarker(lines[0][0], { radius: 7, color: '#fff', weight: 2, fillColor: '#7a3416', fillOpacity: 1 }).bindTooltip('Start', { permanent: true, direction: 'left', className: 'map-label' }).addTo(route);
-    xml.querySelectorAll('wpt').forEach(w => L.circleMarker([+w.getAttribute('lat'), +w.getAttribute('lon')], { radius: 6, color: '#fff', weight: 2, fillColor: '#c4672d', fillOpacity: 1 })
-      .bindTooltip(w.querySelector('name')?.textContent || '', { permanent: true, direction: 'right', className: 'map-label' }).addTo(route));
+    // A waypoint's <type>label-nw</type> (w, nw, sw, e, ne, se) moves its label off the track; default is to the right.
+    const labelPos = { w: ['left', [-4, 0]], nw: ['left', [14, -16]], sw: ['left', [14, 16]], e: ['right', [4, 0]], ne: ['right', [-14, -16]], se: ['right', [-14, 16]] };
+    xml.querySelectorAll('wpt').forEach(w => {
+      const [direction, offset] = labelPos[(w.querySelector('type')?.textContent || '').trim().replace('label-', '')] || ['right', [0, 0]];
+      L.circleMarker([+w.getAttribute('lat'), +w.getAttribute('lon')], { radius: 6, color: '#fff', weight: 2, fillColor: '#c4672d', fillOpacity: 1 })
+        .bindTooltip(w.querySelector('name')?.textContent || '', { permanent: true, direction, offset, className: 'map-label' }).addTo(route);
+    });
     route.addTo(map);
     if (lines.length) map.fitBounds(route.getBounds(), { padding: [24, 24] });
     // "Hide route" removes the route, markers and labels, leaving the plain topo map.
