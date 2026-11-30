@@ -7,7 +7,8 @@ Needs: pip install pymupdf pyproj pillow numpy
 Inputs
   blank PDF   an A4 export of the NSW topo sheet (no route), printed at 1:25,000
   route       a GPX or GeoJSON line (e.g. exported from CalTopo). A GPX <wpt> can carry
-              <type>label-nw</type> (or w, sw, e, ne, se) to move its label off the track.
+              <type>label-nw</type> (or w, sw, e, ne, se) to move its label off the track;
+              the walk page's interactive map reads the same tag.
 Outputs, into media/<slug>/
   <sheet>-route.pdf   the PDF with the route, start marker, waypoints and a footnote
   <slug>.gpx          the route as GPX (with waypoints), if the input was GeoJSON
