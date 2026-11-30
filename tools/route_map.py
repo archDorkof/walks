@@ -38,7 +38,7 @@ OCHRE = (0xc4 / 255, 0x67 / 255, 0x2d / 255)
 RUST = (0x7a / 255, 0x34 / 255, 0x16 / 255)
 DPI = 150
 LABEL_POS = {}  # waypoint name -> label position (w, nw, sw, e, ne, se); default w
-LABEL_OFFSET = {'w': (-6, 1), 'nw': (-5, -6), 'sw': (-5, 8), 'e': (6, 1), 'ne': (5, -6), 'se': (5, 8)}
+LABEL_OFFSET = {'w': (-6, 1), 'nw': (-1, -8), 'sw': (-1, 9), 'e': (6, 1), 'ne': (1, -8), 'se': (1, 9)}
 S = DPI / 72  # pixels per PDF point
 
 
