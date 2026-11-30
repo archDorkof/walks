@@ -6,7 +6,8 @@ Needs: pip install pymupdf pyproj pillow numpy
 
 Inputs
   blank PDF   an A4 export of the NSW topo sheet (no route), printed at 1:25,000
-  route       a GPX or GeoJSON line (e.g. exported from CalTopo)
+  route       a GPX or GeoJSON line (e.g. exported from CalTopo). A GPX <wpt> can carry
+              <type>label-nw</type> (or w, sw, e, ne, se) to move its label off the track.
 Outputs, into media/<slug>/
   <sheet>-route.pdf   the PDF with the route, start marker, waypoints and a footnote
   <slug>.gpx          the route as GPX (with waypoints), if the input was GeoJSON
@@ -35,6 +36,8 @@ from pyproj import Transformer
 OCHRE = (0xc4 / 255, 0x67 / 255, 0x2d / 255)
 RUST = (0x7a / 255, 0x34 / 255, 0x16 / 255)
 DPI = 150
+LABEL_POS = {}  # waypoint name -> label position (w, nw, sw, e, ne, se); default w
+LABEL_OFFSET = {'w': (-6, 1), 'nw': (-5, -6), 'sw': (-5, 8), 'e': (6, 1), 'ne': (5, -6), 'se': (5, 8)}
 S = DPI / 72  # pixels per PDF point
 
 
@@ -60,8 +63,12 @@ def read_route(path):
         pts = re.findall(r'<(?:trkpt|rtept)\b[^>]*?lat="([^"]+)"[^>]*?lon="([^"]+)"', seg)
         pts += [(b, a) for a, b in re.findall(r'<(?:trkpt|rtept)\b[^>]*?lon="([^"]+)"[^>]*?lat="([^"]+)"', seg)]
         lines.append([[float(lon), float(lat)] for lat, lon in pts])
-    wpts = [(re.search(r'<name>([^<]*)', w).group(1) if '<name>' in w else '', float(a), float(b))
-            for a, b, w in re.findall(r'<wpt\b[^>]*lat="([^"]+)"[^>]*lon="([^"]+)"[^>]*>([\s\S]*?)</wpt>', text)]
+    wpts = []
+    for a, b, w in re.findall(r'<wpt\b[^>]*lat="([^"]+)"[^>]*lon="([^"]+)"[^>]*>([\s\S]*?)</wpt>', text):
+        name = re.search(r'<name>([^<]*)', w).group(1) if '<name>' in w else ''
+        t = re.search(r'<type>\s*label-(\w+)\s*</type>', w)  # optional label position, e.g. <type>label-nw</type>
+        if t: LABEL_POS[name] = t.group(1)
+        wpts.append((name, float(a), float(b)))
     return [l for l in lines if len(l) > 1], wpts
 
 
@@ -180,7 +187,7 @@ def main():
     for name, lat, lon in wpts:
         p = P(lon, lat); allpts.append(p)
         pg.draw_circle(p, 3.6, color=(1, 1, 1), fill=OCHRE, width=1.2)
-        if name: label(p, name, -6, 1)
+        if name: label(p, name, *LABEL_OFFSET.get(LABEL_POS.get(name, 'w'), LABEL_OFFSET['w']))
     title = f'{a.slug.replace("-", " ").title()}: approximate route in orange. walks.mawt.info'
     r = pymupdf.Rect(12, 12, 16 + pymupdf.get_text_length(title, fontname='helv', fontsize=7), 24)
     pg.draw_rect(r, color=None, fill=(1, 1, 1), fill_opacity=.85)
