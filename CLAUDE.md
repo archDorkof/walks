@@ -21,6 +21,7 @@ Matt will give you photos (and maybe a GPX file or a map screenshot) plus rough 
    - Resize to about 1800 px on the long edge, JPEG quality about 85, under about 900 KB. Apply the EXIF rotation and strip location data, for example:
      `convert in.jpg -auto-orient -resize 1800x1800\> -strip -quality 85 media/<slug>/<name>.jpg`
    - Crop phone status bars or app menus off screenshots.
+   - Then run `python3 tools/resize_photos.py` (needs `pip install pillow`). It writes smaller copies to `resized/<walk-slug>/` so phones download less; commit them with the photos. Run it again whenever photos change, including ones Matt uploaded in Pages CMS. Photos without copies still show, at full size.
    - Ask Matt before using a photo where someone can be identified, unless he's said it's fine.
    - Look at each photo yourself to write accurate alt text and captions.
 3. **Make the route map.** This is the standard map format for every walk (see `STYLE_GUIDE.md` section 8):

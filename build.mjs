@@ -84,6 +84,54 @@ function gpxStart(gpx) {
   const m = /<(?:trkpt|rtept)\b[^>]*?lat="([^"]+)"[^>]*?lon="([^"]+)"/.exec(fs.readFileSync(file, 'utf8'));
   return m ? { lat: +(+m[1]).toFixed(5), lon: +(+m[2]).toFixed(5) } : null;
 }
+// ---------- smaller photos for small screens ----------
+// tools/resize_photos.py writes resized/<slug>/<name>-<width>.jpg for each photo in media/.
+// Where those copies exist, photos get a srcset so phones download a smaller file.
+// A photo with no copies (e.g. just uploaded in Pages CMS) still shows at full size.
+const RESIZED_WIDTHS = [480, 800, 1200]; // keep in step with WIDTHS in tools/resize_photos.py
+// Pixel width of a JPEG, read from its header (after EXIF rotation, as browsers show it).
+function jpegWidth(file) {
+  const b = fs.readFileSync(file);
+  let i = 2, rotated = false;
+  while (i + 9 < b.length && b[i] === 0xff) {
+    const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (marker === 0xe1 && b.toString('latin1', i + 4, i + 8) === 'Exif') {
+      const t = i + 10, le = b.toString('latin1', t, t + 2) === 'II';
+      const u16 = o => le ? b.readUInt16LE(o) : b.readUInt16BE(o);
+      const u32 = o => le ? b.readUInt32LE(o) : b.readUInt32BE(o);
+      const ifd = t + u32(t + 4);
+      for (let n = 0, c = u16(ifd); n < c; n++) {
+        const e = ifd + 2 + n * 12;
+        if (u16(e) === 0x0112) rotated = u16(e + 8) >= 5; // orientation 5–8 = turned 90°
+      }
+    }
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+      return rotated ? b.readUInt16BE(i + 5) : b.readUInt16BE(i + 7);
+    i += 2 + len;
+  }
+  return null;
+}
+const srcsetCache = new Map();
+function srcset(src, sizes) {
+  if (!src || !/^\/media\/.+\.jpe?g$/i.test(src)) return '';
+  if (!srcsetCache.has(src)) {
+    const file = path.join(ROOT, src);
+    const base = src.replace(/^\/media\//, '/resized/').replace(/\.jpe?g$/i, '');
+    const copies = RESIZED_WIDTHS.filter(w => fs.existsSync(path.join(ROOT, `${base}-${w}.jpg`)));
+    const full = copies.length && fs.existsSync(file) ? jpegWidth(file) : null;
+    srcsetCache.set(src, full ? [...copies.map(w => `${base}-${w}.jpg ${w}w`), `${src} ${full}w`].join(', ') : '');
+  }
+  const set = srcsetCache.get(src);
+  return set ? ` srcset="${esc(set)}" sizes="${sizes}"` : '';
+}
+// How wide each kind of photo is shown, so the browser can pick a copy before the page lays out.
+// The big photos at the top of each page and in the band fill most of the screen, cropped,
+// so on a phone they're shown wider than the screen; they always use the full-size photo.
+const SIZES = {
+  stop: '(max-width: 900px) calc(100vw - 5rem), 760px',
+  card: '(max-width: 720px) calc(100vw - 2.5rem), 400px'
+};
+
 const walkUrl = w => `${SITE_URL}/${w.slug}`;
 function walkLd(w) {
   const start = gpxStart(w.map && w.map.gpx);
@@ -258,7 +306,7 @@ function walkPage(w) {
         ${paras(s.text)}
         ${(s.pills || []).map(p => `<span class="stat-pill">${esc(p.label)} <b>${esc(p.value)}</b></span>`).join('\n        ')}
         ${s.image ? `<figure${s.image_tall ? ' class="tall"' : ''} data-full="${esc(s.image)}">
-          <img src="${esc(s.image)}" alt="${esc(s.image_alt)}" loading="lazy">
+          <img src="${esc(s.image)}"${srcset(s.image, SIZES.stop)} alt="${esc(s.image_alt)}" loading="lazy">
           ${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}
         </figure>` : ''}
       </li>`).join('');
@@ -392,7 +440,7 @@ function homePage(site, walks) {
     const c = w.card || {};
     return `<a class="walk reveal" href="/${esc(w.slug)}">
       <div class="pic">
-        <img src="${esc(c.image || w.hero_image)}" alt="${esc(c.image_alt || w.hero_alt)}" loading="lazy">
+        <img src="${esc(c.image || w.hero_image)}"${srcset(c.image || w.hero_image, SIZES.card)} alt="${esc(c.image_alt || w.hero_alt)}" loading="lazy">
         ${c.area_tag ? `<span class="area">${esc(c.area_tag)}</span>` : ''}
       </div>
       <div class="body">
@@ -529,7 +577,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `);
 console.log(`  built /sitemap.xml (${urls.length} pages) and /robots.txt`);
 
-for (const d of ['assets', 'media']) {
+for (const d of ['assets', 'media', 'resized']) {
   if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
 }
 // Browsers also ask for /favicon.ico at the site root.
