@@ -66,3 +66,32 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero img{animation:none;transform:none}}
   @media (max-width:600px){.safety{grid-template-columns:1fr}}
+
+  /* Top-right link on the home page hero, top-left "All walks" on other pages */
+  .nav-link{
+    position:absolute;z-index:3;top:22px;right:max(4vw,calc((100vw - 1150px)/2));
+    color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.04em;
+    background:rgba(20,12,6,.35);backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:99px;
+    transition:background .2s;
+  }
+  .nav-link.left{right:auto;left:max(4vw,calc((100vw - 1150px)/2))}
+  .nav-link:hover{background:rgba(196,103,45,.85)}
+
+  /* Useful links page */
+  .hero.short{min-height:52svh}
+  .hero.short .hero-inner{padding-bottom:7vh;padding-top:5rem}
+  .hero.short h1{font-size:clamp(2.6rem,7vw,5.2rem)}
+  .links-page .section-head{display:block}
+  .links-page .section-head p{margin-top:.6rem;max-width:62ch;color:var(--ink-soft)}
+  .link-group{padding-top:4rem}
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+  .link-card{
+    display:flex;flex-direction:column;text-decoration:none;background:#fffaf2;border-radius:var(--radius);
+    border:1px solid var(--sand-2);padding:1.4rem 1.5rem 1.3rem;transition:transform .35s ease,box-shadow .35s ease,border-color .35s;
+  }
+  .link-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ochre)}
+  .link-card h3{font-size:1.3rem;margin-bottom:.4rem}
+  .link-card h3::after{content:" \2197";font-family:Inter,system-ui,sans-serif;font-size:.9rem;color:var(--ochre-deep)}
+  .link-card p{color:var(--ink-soft);font-size:.95rem;flex:1}
+  .link-card .host{margin-top:.9rem;font-size:.8rem;font-weight:600;color:var(--ochre-deep);letter-spacing:.02em;word-break:break-all}
+  @media (max-width:600px){.link-grid{grid-template-columns:1fr}}
