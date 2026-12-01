@@ -401,7 +401,7 @@ ${w.band && w.band.image ? `<div class="band reveal">
 <footer>
   <div class="inner">
     <span>${esc(w.title)} · ${esc(w.area)}</span>
-    <span><a href="/">&larr; All walks</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
+    <span><a href="/">&larr; All walks</a> · <a href="/map">Planning map</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
   </div>
 </footer>
 
@@ -491,7 +491,7 @@ ${FONTS}
 <section id="walks">
   <div class="section-head reveal">
     <h2>${esc(site.walks_heading)}</h2>
-    <span>${walks.length} ${walks.length === 1 ? 'walk' : 'walks'}</span>
+    <span>${walks.length} ${walks.length === 1 ? 'walk' : 'walks'} · <a class="map-link" href="/map">See them all on the map</a></span>
   </div>
 
   <div class="grid">
@@ -529,6 +529,84 @@ ${FONTS}
 `;
 }
 
+// ---------- planning map (/map) ----------
+// A full-screen topo map with every published walk's route, for planning new walks.
+// The page itself is the same for every build; assets/map.js does the work in the browser.
+const MAP_COLOURS = ['#c4672d', '#1f7a8c', '#8e3b8a', '#2f7d32', '#b8264a', '#6b4f2a', '#d18a00', '#3b5bab'];
+function mapPage(walks) {
+  const data = walks.filter(w => w.map && w.map.gpx && fs.existsSync(path.join(ROOT, w.map.gpx.replace(/^\//, ''))))
+    .map((w, i) => ({
+      slug: w.slug, title: w.title, area: w.area || '', gpx: w.map.gpx,
+      km: gpxStats(path.join(ROOT, w.map.gpx.replace(/^\//, ''))).km,
+      colour: MAP_COLOURS[i % MAP_COLOURS.length]
+    }));
+  const title = 'Planning map';
+  const description = 'A full-screen NSW topographic map of the Mudgee region with every walk on this site, grid references and a tool for planning new routes.';
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${title} | ${SITE_NAME}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${SITE_URL}/map">
+${socialTags({ type: 'website', url: `${SITE_URL}/map`, title: `${title} · ${SITE_NAME}`, description })}
+${FAVICONS}
+${ANALYTICS}
+${FONTS}
+${LEAFLET_CSS}
+<link rel="stylesheet" href="/assets/map.css">
+</head>
+<body>
+
+<div id="map" role="region" aria-label="Topographic map of the Mudgee region showing every walk"></div>
+
+<aside class="panel" id="panel">
+  <div class="panel-head">
+    <div class="titles">
+      <a href="/">&larr; All walks</a>
+      <h1>${title}</h1>
+    </div>
+    <button type="button" class="btn small" id="panel-toggle" aria-controls="panel-body" aria-expanded="true">Hide</button>
+  </div>
+  <div class="panel-body" id="panel-body">
+    <p>Every walk on this site on the NSW topo map. Click a route for its walk, or anywhere else for the grid reference.</p>
+
+    <h2>Walks <label class="all"><input type="checkbox" id="show-all" checked> Show all</label></h2>
+    <ul class="list" id="walk-list"></ul>
+    <div class="row"><button type="button" class="btn small" id="fit-all">Zoom to all walks</button></div>
+
+    <h2>Plan a route</h2>
+    <p>Draw a line to measure a route. It's kept in this browser until you clear it.</p>
+    <div class="row">
+      <button type="button" class="btn" id="plan-btn" aria-pressed="false">Start drawing</button>
+      <span id="plan-dist">0.00 km</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn small" id="plan-undo">Undo point</button>
+      <button type="button" class="btn small" id="plan-clear">Clear</button>
+      <button type="button" class="btn small" id="plan-gpx">Download GPX</button>
+    </div>
+
+    <h2>Your GPX files</h2>
+    <p>Show a route from your own device, such as a CalTopo export. It stays on your device.</p>
+    <div class="row"><label class="btn small file-btn">Open a GPX file<input type="file" id="gpx-file" accept=".gpx,application/gpx+xml" multiple></label></div>
+    <ul class="list" id="my-files"></ul>
+
+    <p class="small-print">Switch to aerial photos with the layers button. Grid references are MGA (zone 55 west of 150°&nbsp;E, zone 56 east), as on NSW topo maps. Planned distances are straight lines between points. Always carry a paper map and check <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a>.</p>
+  </div>
+</aside>
+
+<div class="readout" id="readout" aria-live="polite">Hover or tap the map for a grid reference</div>
+
+<script id="walk-data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+${LEAFLET_JS}
+<script src="/assets/map.js"></script>
+</body>
+</html>
+`;
+}
+
 // ---------- build ----------
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const slugify = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -561,10 +639,13 @@ for (const w of walks) {
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), homePage(site, walks));
 console.log('  built / (home)');
+fs.mkdirSync(path.join(OUT, 'map'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'map', 'index.html'), mapPage(walks));
+console.log('  built /map/ (planning map)');
 
 // sitemap.xml lists the home page and every published walk, so new walks are picked up
 // by search engines automatically. robots.txt points to it.
-const urls = [`${SITE_URL}/`, ...walks.map(w => `${SITE_URL}/${w.slug}`)];
+const urls = [`${SITE_URL}/`, ...walks.map(w => `${SITE_URL}/${w.slug}`), `${SITE_URL}/map`];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
