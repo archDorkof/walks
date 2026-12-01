@@ -401,7 +401,7 @@ ${w.band && w.band.image ? `<div class="band reveal">
 <footer>
   <div class="inner">
     <span>${esc(w.title)} · ${esc(w.area)}</span>
-    <span><a href="/">&larr; All walks</a> · <a href="/links">Useful links</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
+    <span><a href="/">&larr; All walks</a> · <a href="/links">Useful links</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alerts/alerts-list" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
   </div>
 </footer>
 
