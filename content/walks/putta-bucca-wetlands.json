@@ -137,10 +137,12 @@
   "map": {
     "image": "/media/putta-bucca-wetlands/route-map.jpg",
     "alt": "Topographic map showing the walking tracks at Putta Bucca Wetlands, around the lakes beside the Cudgegong River and Putta Bucca Road on the northern edge of Mudgee",
-    "caption": "Approximate tracks in orange. Base map: Mudgee 8832-4N topographic map.",
+    "caption": "Approximate tracks, in the same colours as the reserve map. Base map: Mudgee 8832-4N topographic map.",
     "gpx": "/media/putta-bucca-wetlands/putta-bucca-wetlands.gpx",
     "pdf": "/media/putta-bucca-wetlands/mudgee-route.pdf",
-    "pdf_blank": "/media/putta-bucca-wetlands/mudgee-blank.pdf"
+    "pdf_blank": "/media/putta-bucca-wetlands/mudgee-blank.pdf",
+    "track_buttons": true,
+    "hide_gpx_download": true
   },
   "band": {
     "image": "/media/putta-bucca-wetlands/boardwalk-through-the-red-gums.jpg",

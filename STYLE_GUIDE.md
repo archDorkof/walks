@@ -212,6 +212,8 @@ Rules:
 - The caption must name the map sheet and say the route is approximate: *Approximate route in orange. Base map: Ben Bullen 8931-4S topographic map.*
 - Take the Distance quick fact from the GPX. `tools/route_map.py` and `node build.mjs` both print the route length. A GPX drawn in CalTopo has no heights, so take the Climb from CalTopo's elevation profile.
 - A walk without a GPX falls back to the static map image with a download button. Use this only until the GPX is ready.
+- **Walking areas with several tracks** (like Putta Bucca Wetlands): put each track in the GPX as its own `<trk>` with a `<name>`, and tick **A button for each track** (`map.track_buttons`). Each track then gets its own show/hide button instead of Hide route. To colour a track (for example to match a reserve map), give its `<trk>` a gpx_style colour, as CalTopo exports it: `<extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>1f8a4c</color></line></extensions>`. The web map, its button and the PDF all use it. Tracks without one stay orange. **Hide the Download GPX button** (`map.hide_gpx_download`) drops that button.
+- To put the start somewhere other than the first point of the route, add a GPX waypoint with `<type>start label-se</type>` (any label position works). It's drawn as the start marker with its own name, such as *Car Park*, on both the web map and the PDF.
 
 ---
 

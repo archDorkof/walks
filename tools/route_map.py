@@ -7,7 +7,8 @@ Needs: pip install pymupdf pyproj pillow numpy
 Inputs
   blank PDF   an A4 export of the NSW topo sheet (no route), printed at 1:25,000
   route       a GPX or GeoJSON line (e.g. exported from CalTopo). A GPX <wpt> can carry
-              <type>label-nw</type> (or w, sw, e, ne, se) to move its label off the track;
+              <type>label-nw</type> (or w, sw, e, ne, se) to move its label off the track,
+              and <type>start label-se</type> makes it the start marker instead of the first point;
               the walk page's interactive map reads the same tag.
 Outputs, into media/<slug>/
   <sheet>-route.pdf   the PDF with the route, start marker, waypoints and a footnote
@@ -38,6 +39,8 @@ OCHRE = (0xc4 / 255, 0x67 / 255, 0x2d / 255)
 RUST = (0x7a / 255, 0x34 / 255, 0x16 / 255)
 DPI = 150
 LABEL_POS = {}  # waypoint name -> label position (w, nw, sw, e, ne, se); default w
+LINE_COLOURS = []  # colour of each line, from its GPX <trk>'s gpx_style <color> (None = ochre)
+START_WPTS = set()  # waypoint names whose <type> includes "start": drawn as the start marker
 LABEL_OFFSET = {'w': (-6, 1), 'nw': (-1, -8), 'sw': (-1, 9), 'e': (6, 1), 'ne': (1, -8), 'se': (1, 9)}
 S = DPI / 72  # pixels per PDF point
 
@@ -60,15 +63,20 @@ def read_route(path):
                 wpts.append(((f.get('properties') or {}).get('title', ''), lat, lon))
         return lines, wpts
     lines = []
-    for seg in re.findall(r'<(?:trkseg|rte)\b[\s\S]*?</(?:trkseg|rte)>', text):
-        pts = re.findall(r'<(?:trkpt|rtept)\b[^>]*?lat="([^"]+)"[^>]*?lon="([^"]+)"', seg)
-        pts += [(b, a) for a, b in re.findall(r'<(?:trkpt|rtept)\b[^>]*?lon="([^"]+)"[^>]*?lat="([^"]+)"', seg)]
-        lines.append([[float(lon), float(lat)] for lat, lon in pts])
+    for blk in re.findall(r'<(?:trk|rte)\b[\s\S]*?</(?:trk|rte)>', text):
+        c = re.search(r'<color>\s*#?([0-9a-fA-F]{6})\s*</color>', blk)
+        colour = tuple(int(c.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4)) if c else None
+        for seg in re.findall(r'<(?:trkseg|rte)\b[\s\S]*?</(?:trkseg|rte)>', blk) or [blk]:
+            pts = re.findall(r'<(?:trkpt|rtept)\b[^>]*?lat="([^"]+)"[^>]*?lon="([^"]+)"', seg)
+            pts += [(b, a) for a, b in re.findall(r'<(?:trkpt|rtept)\b[^>]*?lon="([^"]+)"[^>]*?lat="([^"]+)"', seg)]
+            if len(pts) > 1:
+                lines.append([[float(lon), float(lat)] for lat, lon in pts]); LINE_COLOURS.append(colour)
     wpts = []
     for a, b, w in re.findall(r'<wpt\b[^>]*lat="([^"]+)"[^>]*lon="([^"]+)"[^>]*>([\s\S]*?)</wpt>', text):
         name = re.search(r'<name>([^<]*)', w).group(1) if '<name>' in w else ''
-        t = re.search(r'<type>\s*label-(\w+)\s*</type>', w)  # optional label position, e.g. <type>label-nw</type>
+        t = re.search(r'<type>[^<]*\blabel-(\w+)', w)  # optional label position, e.g. <type>label-nw</type>
         if t: LABEL_POS[name] = t.group(1)
+        if re.search(r'<type>[^<]*\bstart\b', w): START_WPTS.add(name)  # e.g. <type>start label-se</type>
         wpts.append((name, float(a), float(b)))
     return [l for l in lines if len(l) > 1], wpts
 
@@ -171,10 +179,11 @@ def main():
 
     doc = pymupdf.open(a.blank); pg = doc[0]
     allpts = []
-    for l in lines:
+    for i, l in enumerate(lines):
         pts = [P(*p[:2]) for p in l]; allpts += pts
+        colour = LINE_COLOURS[i] if i < len(LINE_COLOURS) and LINE_COLOURS[i] else OCHRE
         pg.draw_polyline(pts, color=(1, 1, 1), width=4.2, stroke_opacity=.8, lineCap=1, lineJoin=1)
-        pg.draw_polyline(pts, color=OCHRE, width=2.6, lineCap=1, lineJoin=1)
+        pg.draw_polyline(pts, color=colour, width=2.6, lineCap=1, lineJoin=1)
 
     def label(p, txt, dx, dy):
         w = pymupdf.get_text_length(txt, fontname='helv', fontsize=7) + 4
@@ -183,13 +192,14 @@ def main():
         pg.draw_rect(r, color=None, fill=(1, 1, 1), fill_opacity=.85)
         pg.insert_text((r.x0 + 2, r.y1 - 2.3), txt, fontsize=7, fontname='helv', color=RUST)
 
-    start = P(*lines[0][0][:2])
-    pg.draw_circle(start, 3.6, color=(1, 1, 1), fill=RUST, width=1.2); label(start, a.start_label, -6, -6)
+    if not any(n in START_WPTS for n, _, _ in wpts):
+        start = P(*lines[0][0][:2])
+        pg.draw_circle(start, 3.6, color=(1, 1, 1), fill=RUST, width=1.2); label(start, a.start_label, -6, -6)
     for name, lat, lon in wpts:
         p = P(lon, lat); allpts.append(p)
-        pg.draw_circle(p, 3.6, color=(1, 1, 1), fill=OCHRE, width=1.2)
+        pg.draw_circle(p, 3.6, color=(1, 1, 1), fill=RUST if name in START_WPTS else OCHRE, width=1.2)
         if name: label(p, name, *LABEL_OFFSET.get(LABEL_POS.get(name, 'w'), LABEL_OFFSET['w']))
-    title = f'{a.slug.replace("-", " ").title()}: approximate route in orange. walks.mawt.info'
+    title = f'{a.slug.replace("-", " ").title()}: ' + ('approximate tracks' if any(LINE_COLOURS) else 'approximate route in orange') + '. walks.mawt.info'
     r = pymupdf.Rect(12, 12, 16 + pymupdf.get_text_length(title, fontname='helv', fontsize=7), 24)
     pg.draw_rect(r, color=None, fill=(1, 1, 1), fill_opacity=.85)
     pg.insert_text((15, 21), title, fontsize=7, fontname='helv', color=RUST)
