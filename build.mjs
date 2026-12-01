@@ -66,8 +66,22 @@ const ANALYTICS = `<script>window.va = window.va || function () { (window.vaq = 
 // ---------- route map ----------
 // With a GPX file: an interactive NSW topo map with Hide route, PDF and GPX buttons.
 // Without one: the static map image. Either way, download links for the files.
+// Names of the GPX's <trk> elements, in order (for per-track buttons).
+function gpxTrackNames(gpx) {
+  const file = path.join(ROOT, gpx.replace(/^\//, ''));
+  if (!fs.existsSync(file)) return [];
+  return [...fs.readFileSync(file, 'utf8').matchAll(/<trk\b[\s\S]*?<\/trk>/g)]
+    .map(t => ((/<name>([^<]*)<\/name>/.exec(t[0]) || [])[1] || '').trim());
+}
+
 function mapPanel(m) {
   if (!m || !(m.image || m.gpx)) return '';
+  // With track_buttons, each named track in the GPX gets its own show/hide button
+  // instead of the single Hide route button.
+  const tracks = m.gpx && m.track_buttons ? gpxTrackNames(m.gpx) : [];
+  const routeBtns = tracks.length > 1
+    ? tracks.map((t, i) => `<button type="button" class="gpx route-btn track-btn" data-track="${i}" aria-pressed="true">${esc(t || `Track ${i + 1}`)}</button>`).join('\n        ')
+    : '<button type="button" class="gpx route-btn" aria-pressed="true">Hide route</button>';
   // One PDF button. With a route toggle, it follows the toggle: the route PDF while the
   // route is shown, the blank PDF while it's hidden.
   const pdf = m.pdf || m.pdf_blank;
@@ -79,10 +93,10 @@ function mapPanel(m) {
         ${m.caption ? `<p class="map-caption">${esc(m.caption)}</p>` : ''}
       </div>
       <div class="downloads">
-        <button type="button" class="gpx route-btn" aria-pressed="true">Hide route</button>
+        ${routeBtns}
         ${m.image ? `<button type="button" class="gpx alt" data-full="${esc(m.image)}" data-alt="${esc(m.alt)}">View larger map</button>` : ''}
         ${pdfBtn}
-        <a class="gpx alt" href="${esc(m.gpx)}" download>Download GPX</a>
+        ${m.hide_gpx_download ? '' : `<a class="gpx alt" href="${esc(m.gpx)}" download>Download GPX</a>`}
       </div>
     </aside>`;
   return `<aside class="map-panel reveal">
@@ -109,27 +123,51 @@ const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el =
     map.setView([-33.2, 150.1], 13);
     const xml = new DOMParser().parseFromString(await (await fetch(el.dataset.gpx)).text(), 'application/xml');
     const pts = el => [...el.querySelectorAll('trkpt, rtept')].map(p => [+p.getAttribute('lat'), +p.getAttribute('lon')]);
+    const line = l => L.polyline(l, { color: '#c4672d', weight: 5, opacity: .9 });
     const lines = [...xml.querySelectorAll('trkseg, rte')].map(pts).filter(l => l.length > 1);
-    const route = L.featureGroup(lines.map(l => L.polyline(l, { color: '#c4672d', weight: 5, opacity: .9 })));
-    if (lines.length) L.circleMarker(lines[0][0], { radius: 7, color: '#fff', weight: 2, fillColor: '#7a3416', fillOpacity: 1 }).bindTooltip('Start', { permanent: true, direction: 'left', className: 'map-label' }).addTo(route);
+    const route = L.featureGroup(lines.map(line));
+    // One layer per <trk>, for walks with a button per track.
+    const tracks = [...xml.querySelectorAll('trk')].map(t => L.featureGroup([...t.querySelectorAll('trkseg')].map(pts).filter(l => l.length > 1).map(line)));
+    const marks = L.featureGroup();
     // A waypoint's <type>label-nw</type> (w, nw, sw, e, ne, se) moves its label off the track; default is to the right.
+    // A waypoint whose type also says "start" (e.g. <type>start label-se</type>) is the start marker.
     const labelPos = { w: ['left', [-4, 0]], nw: ['left', [14, -16]], sw: ['left', [14, 16]], e: ['right', [4, 0]], ne: ['right', [-14, -16]], se: ['right', [-14, 16]] };
-    xml.querySelectorAll('wpt').forEach(w => {
-      const [direction, offset] = labelPos[(w.querySelector('type')?.textContent || '').trim().replace('label-', '')] || ['right', [0, 0]];
-      L.circleMarker([+w.getAttribute('lat'), +w.getAttribute('lon')], { radius: 6, color: '#fff', weight: 2, fillColor: '#c4672d', fillOpacity: 1 })
-        .bindTooltip(w.querySelector('name')?.textContent || '', { permanent: true, direction, offset, className: 'map-label' }).addTo(route);
+    const wpts = [...xml.querySelectorAll('wpt')], startStyle = { radius: 7, color: '#fff', weight: 2, fillColor: '#7a3416', fillOpacity: 1 };
+    if (lines.length && !wpts.some(w => /\\bstart\\b/.test(w.querySelector('type')?.textContent || '')))
+      L.circleMarker(lines[0][0], startStyle).bindTooltip('Start', { permanent: true, direction: 'left', className: 'map-label' }).addTo(marks);
+    wpts.forEach(w => {
+      const type = w.querySelector('type')?.textContent || '', pos = (/label-(\\w+)/.exec(type) || [])[1];
+      const [direction, offset] = labelPos[pos] || ['right', [0, 0]];
+      L.circleMarker([+w.getAttribute('lat'), +w.getAttribute('lon')], /\\bstart\\b/.test(type) ? startStyle : { radius: 6, color: '#fff', weight: 2, fillColor: '#c4672d', fillOpacity: 1 })
+        .bindTooltip(w.querySelector('name')?.textContent || '', { permanent: true, direction, offset, className: 'map-label' }).addTo(marks);
     });
-    route.addTo(map);
-    if (lines.length) map.fitBounds(route.getBounds(), { padding: [24, 24] });
+    const panel = el.closest('.map-panel'), pdf = panel.querySelector('.pdf-btn'), cap = panel.querySelector('.map-caption');
+    const trackBtns = [...panel.querySelectorAll('.track-btn')];
+    if (lines.length) map.fitBounds(L.featureGroup([route, marks]).getBounds(), { padding: [24, 24] });
+    const showing = show => {
+      if (pdf) pdf.href = show ? pdf.dataset.route : pdf.dataset.blank;
+      if (cap) cap.style.visibility = show ? '' : 'hidden';
+    };
+    if (trackBtns.length) {
+      // A button per track: each shows or hides its own track. The markers stay.
+      tracks.forEach(t => t.addTo(map)); marks.addTo(map);
+      trackBtns.forEach(b => b.addEventListener('click', () => {
+        const show = b.getAttribute('aria-pressed') !== 'true', t = tracks[+b.dataset.track];
+        if (t) show ? t.addTo(map) : t.remove();
+        b.setAttribute('aria-pressed', show);
+        showing(trackBtns.some(x => x.getAttribute('aria-pressed') === 'true'));
+      }));
+      return;
+    }
     // "Hide route" removes the route, markers and labels, leaving the plain topo map.
-    const panel = el.closest('.map-panel'), btn = panel.querySelector('.route-btn'), pdf = panel.querySelector('.pdf-btn');
+    route.addTo(map); marks.addTo(map);
+    const btn = panel.querySelector('.route-btn');
     btn.addEventListener('click', () => {
       const show = btn.getAttribute('aria-pressed') !== 'true';
-      show ? route.addTo(map) : route.remove();
+      show ? (route.addTo(map), marks.addTo(map)) : (route.remove(), marks.remove());
       btn.setAttribute('aria-pressed', show);
       btn.textContent = show ? 'Hide route' : 'Show route';
-      if (pdf) pdf.href = show ? pdf.dataset.route : pdf.dataset.blank;
-      const cap = panel.querySelector('.map-caption'); if (cap) cap.style.visibility = show ? '' : 'hidden';
+      showing(show);
     });
   });`;
 

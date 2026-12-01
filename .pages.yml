@@ -188,6 +188,13 @@ content:
           - name: pdf_blank
             label: Printable map without route (PDF, optional)
             type: file
+          - name: track_buttons
+            label: A button for each track
+            type: boolean
+            description: "Show a show/hide button for each named track in the GPX, instead of Hide route"
+          - name: hide_gpx_download
+            label: Hide the Download GPX button
+            type: boolean
 
       - name: band
         label: Full-width photo band (optional)
