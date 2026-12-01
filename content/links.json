@@ -1,0 +1,109 @@
+{
+  "title": "Useful links",
+  "eyebrow": "Plan a walk · Mudgee, NSW",
+  "lede": "The maps, park pages and local sites I use to plan bushwalks around Mudgee, from route drawing to checking fire danger before you head out.",
+  "meta_description": "Useful links for planning bushwalks around Mudgee, NSW: CalTopo and gpx.studio for routes, NSW topo maps, NSW National Parks pages for Wollemi, Gardens of Stone, Goulburn River and the Warrumbungles, fire and weather checks, and local walking guides.",
+  "hero_image": "/media/mcleans-pass/pagodas-near-mount-mclean.jpg",
+  "hero_alt": "Rounded grey sandstone pagodas rising out of the bush under a sky of white cloud, with ridges fading into the distance",
+  "groups": [
+    {
+      "heading": "Plan your route",
+      "intro": "Draw a route, measure it and take it with you on your phone or GPS.",
+      "links": [
+        {
+          "name": "CalTopo",
+          "url": "https://caltopo.com",
+          "text": "Draw routes over topo maps and satellite images, check the elevation profile, and export GPX for your phone or GPS. The routes on this site are drawn in CalTopo."
+        },
+        {
+          "name": "gpx.studio",
+          "url": "https://gpx.studio",
+          "text": "Free, in-browser GPX editor. Good for opening the GPX files on this site, trimming or joining tracks and checking distances."
+        },
+        {
+          "name": "NSW topographic maps",
+          "url": "https://www.nsw.gov.au/environment-land-and-water/spatial-data-and-mapping/topographic-maps",
+          "text": "The official NSW topo maps from Spatial Services: where to view them online, download them, or buy printed 1:25,000 sheets."
+        }
+      ]
+    },
+    {
+      "heading": "National parks and reserves",
+      "intro": "NSW National Parks pages for the parks these walks are in or near. Each has local alerts for closures, fire and track conditions.",
+      "links": [
+        {
+          "name": "NSW National Parks alerts",
+          "url": "https://www.nationalparks.nsw.gov.au/alerts/alerts-list",
+          "text": "Park closures, fire bans and track alerts across NSW. Check before every walk."
+        },
+        {
+          "name": "Gardens of Stone National Park",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/gardens-of-stone-national-park",
+          "text": "Pagodas, slot canyons and clifflines between Lithgow and the Capertee, including Mercurys Boot and McLeans Pass."
+        },
+        {
+          "name": "Gardens of Stone State Conservation Area",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/gardens-of-stone-state-conservation-area",
+          "text": "The former Ben Bullen, Wolgan and Newnes state forests, reserved in 2022, between Lithgow and the Capertee."
+        },
+        {
+          "name": "Wollemi National Park",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/wollemi-national-park",
+          "text": "The largest wilderness area in NSW, east of Mudgee and Rylstone, from the Capertee and Wolgan valleys to Glen Davis and Newnes."
+        },
+        {
+          "name": "Goulburn River National Park",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/goulburn-river-national-park",
+          "text": "Sandstone gorges, river camping and Aboriginal heritage north-east of Mudgee, past Wollar and Bylong."
+        },
+        {
+          "name": "Munghorn Gap Nature Reserve",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/munghorn-gap-nature-reserve",
+          "text": "The closest reserve to Mudgee, on the road to Wollar, with the Castle Rocks walk and Moolarben picnic area."
+        },
+        {
+          "name": "Warrumbungle National Park",
+          "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/warrumbungle-national-park",
+          "text": "Volcanic spires and the Grand High Tops walk near Coonabarabran, the northern end of the region."
+        }
+      ]
+    },
+    {
+      "heading": "Before you go",
+      "intro": "Check fire danger and the weather on the day, especially in summer.",
+      "links": [
+        {
+          "name": "NSW RFS Fires Near Me",
+          "url": "https://www.rfs.nsw.gov.au/fire-information/fires-near-me",
+          "text": "Current bushfires, hazard reductions and fire danger ratings, also as the Hazards Near Me app."
+        },
+        {
+          "name": "Bureau of Meteorology: Mudgee forecast",
+          "url": "https://www.bom.gov.au/places/nsw/mudgee/forecast/",
+          "text": "The seven-day forecast and warnings for Mudgee."
+        }
+      ]
+    },
+    {
+      "heading": "Around Mudgee and beyond",
+      "intro": "More walks, rides and local information.",
+      "links": [
+        {
+          "name": "Mudgee Cycling",
+          "url": "https://mudgeecycling.com",
+          "text": "My cycling site: rides around Mudgee."
+        },
+        {
+          "name": "Visit Mudgee Region: walks",
+          "url": "https://www.visitmudgeeregion.com.au/things-to-do/walks",
+          "text": "Walks in and around Mudgee, Gulgong, Rylstone and Kandos from the local tourism site."
+        },
+        {
+          "name": "Seven Valleys: trails and hikes",
+          "url": "https://sevenvalleys.com.au/guides-and-itineraries/tags/trails-and-hikes",
+          "text": "Walking guides from the Lithgow region tourism site, covering the Gardens of Stone, Capertee, Wolgan and Newnes."
+        }
+      ]
+    }
+  ]
+}
