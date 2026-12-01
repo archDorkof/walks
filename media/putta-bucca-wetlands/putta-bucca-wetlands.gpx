@@ -3,6 +3,7 @@
   <wpt lat="-32.576240" lon="149.573470"><name>Car Park</name><type>start label-se</type></wpt>
   <trk>
     <name>Red Gum Trail</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>8a1c22</color></line></extensions>
     <trkseg>
       <trkpt lat="-32.576240" lon="149.573300"/>
       <trkpt lat="-32.576200" lon="149.573110"/>
@@ -59,6 +60,7 @@
   </trk>
   <trk>
     <name>River Loop</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>1f8a4c</color></line></extensions>
     <trkseg>
       <trkpt lat="-32.576240" lon="149.573299"/>
       <trkpt lat="-32.576200" lon="149.573110"/>
@@ -133,6 +135,7 @@
   </trk>
   <trk>
     <name>Turtle Island Loop</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>2e1f4f</color></line></extensions>
     <trkseg>
       <trkpt lat="-32.574897" lon="149.575349"/>
       <trkpt lat="-32.574770" lon="149.576100"/>
@@ -153,6 +156,7 @@
   </trk>
   <trk>
     <name>Wetland Track</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>f0795a</color></line></extensions>
     <trkseg>
       <trkpt lat="-32.576188" lon="149.573570"/>
       <trkpt lat="-32.575835" lon="149.573591"/>

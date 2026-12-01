@@ -66,21 +66,24 @@ const ANALYTICS = `<script>window.va = window.va || function () { (window.vaq = 
 // ---------- route map ----------
 // With a GPX file: an interactive NSW topo map with Hide route, PDF and GPX buttons.
 // Without one: the static map image. Either way, download links for the files.
-// Names of the GPX's <trk> elements, in order (for per-track buttons).
-function gpxTrackNames(gpx) {
+// Name and colour of each of the GPX's <trk> elements, in order (for per-track buttons).
+// A track's colour comes from a gpx_style <color> (hex, as CalTopo writes it), if it has one.
+function gpxTracks(gpx) {
   const file = path.join(ROOT, gpx.replace(/^\//, ''));
   if (!fs.existsSync(file)) return [];
-  return [...fs.readFileSync(file, 'utf8').matchAll(/<trk\b[\s\S]*?<\/trk>/g)]
-    .map(t => ((/<name>([^<]*)<\/name>/.exec(t[0]) || [])[1] || '').trim());
+  return [...fs.readFileSync(file, 'utf8').matchAll(/<trk\b[\s\S]*?<\/trk>/g)].map(t => ({
+    name: ((/<name>([^<]*)<\/name>/.exec(t[0]) || [])[1] || '').trim(),
+    colour: ((/<color>\s*#?([0-9a-fA-F]{6})\s*<\/color>/.exec(t[0]) || [])[1] || '')
+  }));
 }
 
 function mapPanel(m) {
   if (!m || !(m.image || m.gpx)) return '';
   // With track_buttons, each named track in the GPX gets its own show/hide button
   // instead of the single Hide route button.
-  const tracks = m.gpx && m.track_buttons ? gpxTrackNames(m.gpx) : [];
+  const tracks = m.gpx && m.track_buttons ? gpxTracks(m.gpx) : [];
   const routeBtns = tracks.length > 1
-    ? tracks.map((t, i) => `<button type="button" class="gpx route-btn track-btn" data-track="${i}" aria-pressed="true">${esc(t || `Track ${i + 1}`)}</button>`).join('\n        ')
+    ? tracks.map((t, i) => `<button type="button" class="gpx route-btn track-btn" data-track="${i}" aria-pressed="true"${t.colour ? ` style="--track:#${t.colour}"` : ''}>${esc(t.name || `Track ${i + 1}`)}</button>`).join('\n        ')
     : '<button type="button" class="gpx route-btn" aria-pressed="true">Hide route</button>';
   // One PDF button. With a route toggle, it follows the toggle: the route PDF while the
   // route is shown, the blank PDF while it's hidden.
@@ -123,11 +126,14 @@ const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el =
     map.setView([-33.2, 150.1], 13);
     const xml = new DOMParser().parseFromString(await (await fetch(el.dataset.gpx)).text(), 'application/xml');
     const pts = el => [...el.querySelectorAll('trkpt, rtept')].map(p => [+p.getAttribute('lat'), +p.getAttribute('lon')]);
-    const line = l => L.polyline(l, { color: '#c4672d', weight: 5, opacity: .9 });
-    const lines = [...xml.querySelectorAll('trkseg, rte')].map(pts).filter(l => l.length > 1);
-    const route = L.featureGroup(lines.map(line));
+    // A track's own colour (gpx_style <color>, e.g. from CalTopo), else ochre.
+    const colourOf = el => { const c = (el.closest('trk')?.querySelector('color')?.textContent || '').trim().replace('#', ''); return /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#c4672d'; };
+    const line = (l, c) => L.polyline(l, { color: c, weight: 5, opacity: .9 });
+    const segs = [...xml.querySelectorAll('trkseg, rte')].map(s => [pts(s), colourOf(s)]).filter(([l]) => l.length > 1);
+    const lines = segs.map(([l]) => l);
+    const route = L.featureGroup(segs.map(([l, c]) => line(l, c)));
     // One layer per <trk>, for walks with a button per track.
-    const tracks = [...xml.querySelectorAll('trk')].map(t => L.featureGroup([...t.querySelectorAll('trkseg')].map(pts).filter(l => l.length > 1).map(line)));
+    const tracks = [...xml.querySelectorAll('trk')].map(t => L.featureGroup([...t.querySelectorAll('trkseg')].map(pts).filter(l => l.length > 1).map(l => line(l, colourOf(t)))));
     const marks = L.featureGroup();
     // A waypoint's <type>label-nw</type> (w, nw, sw, e, ne, se) moves its label off the track; default is to the right.
     // A waypoint whose type also says "start" (e.g. <type>start label-se</type>) is the start marker.
