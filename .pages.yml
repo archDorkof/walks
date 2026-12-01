@@ -295,3 +295,62 @@ content:
       - name: footer_right
         label: Footer right
         type: string
+
+  - name: links
+    label: Useful links page
+    type: file
+    path: content/links.json
+    format: json
+    fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: eyebrow
+        label: Small label above title
+        type: string
+      - name: lede
+        label: Introduction
+        type: text
+      - name: meta_description
+        label: Search engine description
+        type: text
+      - name: hero_image
+        label: Main photo
+        type: image
+      - name: hero_alt
+        label: Main photo description
+        type: string
+      - name: groups
+        label: Groups of links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{heading}"
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro (optional)
+            type: text
+          - name: links
+            label: Links
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: url
+                label: Web address
+                type: string
+                required: true
+                description: "Full address, starting https://"
+              - name: text
+                label: One line about it
+                type: text

@@ -401,7 +401,7 @@ ${w.band && w.band.image ? `<div class="band reveal">
 <footer>
   <div class="inner">
     <span>${esc(w.title)} · ${esc(w.area)}</span>
-    <span><a href="/">&larr; All walks</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
+    <span><a href="/">&larr; All walks</a> · <a href="/links">Useful links</a> · Check conditions: <a href="https://www.nationalparks.nsw.gov.au/alert/state-alerts" target="_blank" rel="noopener">NSW National Parks alerts</a></span>
   </div>
 </footer>
 
@@ -435,7 +435,7 @@ ${w.map && w.map.gpx ? `${LEAFLET_JS}
 }
 
 // ---------- home page ----------
-function homePage(site, walks) {
+function homePage(site, walks, links) {
   const cards = walks.map(w => {
     const c = w.card || {};
     return `<a class="walk reveal" href="/${esc(w.slug)}">
@@ -480,6 +480,7 @@ ${FONTS}
 <body>
 
 <header class="hero">
+  ${links ? '<a class="nav-link" href="/links">Useful links</a>' : ''}
   <img src="${esc(site.hero_image)}" alt="${esc(site.hero_alt)}" fetchpriority="high">
   <div class="hero-inner">
     <span class="eyebrow">${esc(site.eyebrow)}</span>
@@ -517,7 +518,76 @@ ${FONTS}
 <footer>
   <div class="inner">
     <span>${esc(site.footer_left)}</span>
-    <span>${esc(site.footer_right)}</span>
+    <span>${links ? `<a href="/links">${esc(links.title)}</a> · ` : ''}${esc(site.footer_right)}</span>
+  </div>
+</footer>
+
+<script>
+  ${REVEAL_JS}
+</script>
+</body>
+</html>
+`;
+}
+
+// ---------- useful links page ----------
+// content/links.json: groups of links, each with a name, address and a line about it.
+function linksPage(lp) {
+  const url = `${SITE_URL}/links`;
+  const groups = (lp.groups || []).map(g => `<section class="link-group">
+  <div class="section-head reveal">
+    <h2>${esc(g.heading)}</h2>
+    ${g.intro ? `<p>${inline(g.intro)}</p>` : ''}
+  </div>
+  <div class="link-grid">
+    ${(g.links || []).filter(l => l.url).map(l => `<a class="link-card reveal" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <h3>${esc(l.name)}</h3>
+      ${l.text ? `<p>${inline(l.text).replace(/<a [^>]*>|<\/a>/g, '')}</p>` : ''}
+      <span class="host">${esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</span>
+    </a>`).join('\n    ')}
+  </div>
+</section>`).join('\n\n');
+
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(lp.title)} | ${SITE_NAME}</title>
+<meta name="description" content="${esc(lp.meta_description)}">
+<link rel="canonical" href="${url}">
+${socialTags({ type: 'website', url, title: `${lp.title} | ${SITE_NAME}`, description: lp.meta_description, image: lp.hero_image, imageAlt: lp.hero_alt })}
+${jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: lp.title, item: url }
+  ]
+})}
+${FAVICONS}
+${ANALYTICS}
+${FONTS}
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body class="links-page">
+
+<header class="hero short">
+  <a class="nav-link left" href="/">&larr; All walks</a>
+  ${lp.hero_image ? `<img src="${esc(lp.hero_image)}" alt="${esc(lp.hero_alt)}" fetchpriority="high">` : ''}
+  <div class="hero-inner">
+    <span class="eyebrow">${esc(lp.eyebrow)}</span>
+    <h1>${fancyTitle(lp.title)}</h1>
+    ${lp.lede ? `<p>${inline(lp.lede)}</p>` : ''}
+  </div>
+</header>
+
+${groups}
+
+<footer>
+  <div class="inner">
+    <span>${esc(lp.title)} · ${SITE_NAME}</span>
+    <span><a href="/">&larr; All walks</a></span>
   </div>
 </footer>
 
@@ -559,12 +629,20 @@ for (const w of walks) {
     console.log(`    GPX route: ${g.km} km${g.hasEle ? `, ${g.climb} m total ascent` : ' (no elevation data)'}`);
   }
 }
-fs.writeFileSync(path.join(OUT, 'index.html'), homePage(site, walks));
+// The useful links page is optional: without content/links.json there's no page or links to it.
+const linksFile = path.join(ROOT, 'content/links.json');
+const links = fs.existsSync(linksFile) ? readJSON(linksFile) : null;
+if (links) {
+  fs.mkdirSync(path.join(OUT, 'links'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'links', 'index.html'), linksPage(links));
+  console.log('  built /links/');
+}
+fs.writeFileSync(path.join(OUT, 'index.html'), homePage(site, walks, links));
 console.log('  built / (home)');
 
-// sitemap.xml lists the home page and every published walk, so new walks are picked up
+// sitemap.xml lists the home page, every published walk and the links page, so new walks are picked up
 // by search engines automatically. robots.txt points to it.
-const urls = [`${SITE_URL}/`, ...walks.map(w => `${SITE_URL}/${w.slug}`)];
+const urls = [`${SITE_URL}/`, ...walks.map(w => `${SITE_URL}/${w.slug}`), ...(links ? [`${SITE_URL}/links`] : [])];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
