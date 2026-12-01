@@ -1,0 +1,94 @@
+  /* Planning map (/map): full-screen topo map with a panel of walks and tools. */
+  :root{
+    --sand:#f4ead9;--sand-2:#eadbc1;--ochre:#c4672d;--ochre-deep:#9a4a1c;--rust:#7a3416;
+    --ink:#2a211b;--ink-soft:#5b4c40;--plan:#1f6fb2;--shadow:0 12px 34px -12px rgba(60,30,10,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+  h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  #map{position:fixed;inset:0;z-index:0;background:#e9e4d8}
+  #map.planning{cursor:crosshair}
+
+  /* ---------- panel ---------- */
+  .panel{
+    position:fixed;z-index:1000;top:12px;left:12px;width:310px;max-height:calc(100% - 64px);
+    display:flex;flex-direction:column;background:#fffaf2;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--sand-2);
+  }
+  .panel-head{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem .8rem 1.1rem;border-bottom:1px solid var(--sand-2)}
+  .panel-head .titles{flex:1;min-width:0}
+  .panel-head a{font-size:.8rem;font-weight:600;color:var(--ochre-deep);text-decoration:none}
+  .panel-head a:hover{text-decoration:underline}
+  .panel-head h1{font-size:1.35rem;font-weight:800}
+  .panel-body{overflow-y:auto;padding:.4rem 1.1rem 1.1rem;overscroll-behavior:contain}
+  .panel.closed .panel-body{display:none}
+  .panel.closed .panel-head{border-bottom:0}
+  .panel-body h2{font-size:1rem;font-weight:600;margin:1.1rem 0 .45rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .panel-body p{color:var(--ink-soft);font-size:.85rem}
+  .panel-body p + p{margin-top:.4rem}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.42rem .9rem;border-radius:99px;cursor:pointer;
+    font:600 .82rem Inter,sans-serif;text-decoration:none;background:transparent;color:var(--ochre-deep);border:1.5px solid var(--ochre);
+  }
+  .btn:hover:not(:disabled){background:var(--ochre);color:#fff}
+  .btn.solid{background:var(--ochre);color:#fff}
+  .btn.solid:hover{background:var(--rust);border-color:var(--rust)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.small{padding:.22rem .65rem;font-size:.75rem}
+  #panel-toggle{flex:none}
+  #plan-btn{border-color:var(--plan);background:var(--plan);color:#fff;min-width:9em}
+  #plan-btn:hover{background:#17578c;border-color:#17578c}
+  #plan-btn[aria-pressed="true"]{background:#0e3d63;border-color:#0e3d63}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.55rem}
+  #plan-dist{font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto;color:var(--plan)}
+
+  .list{list-style:none}
+  .list li{display:flex;align-items:center;gap:.3rem;border-radius:8px}
+  .list li:hover{background:var(--sand)}
+  .list label{flex:1;display:flex;align-items:center;gap:.55rem;padding:.32rem .35rem;cursor:pointer;min-width:0}
+  .list li > .swatch{margin-left:.35rem}
+  .list .name{font-size:.88rem;line-height:1.3;overflow-wrap:anywhere;flex:1}
+  .list li.missing .name{opacity:.45}
+  .list input{accent-color:var(--ochre);width:16px;height:16px;flex:none}
+  .swatch{width:20px;height:5px;border-radius:3px;background:var(--c,var(--ochre));flex:none;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(0,0,0,.12)}
+  .list .zoom{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;font-size:1.2rem}
+  .list .zoom:hover{background:var(--sand-2);color:var(--ink)}
+  .zoom svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .all{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;color:var(--ink-soft);cursor:pointer}
+  .all input{accent-color:var(--ochre)}
+  .file-btn input{position:absolute;width:1px;height:1px;opacity:0}
+  .file-btn:focus-within{outline:2px solid var(--ochre);outline-offset:2px}
+  #my-files:not(:empty){margin-top:.4rem}
+  .small-print{margin-top:1.1rem;padding-top:.8rem;border-top:1px solid var(--sand-2);font-size:.76rem !important}
+  .small-print a{color:var(--ochre-deep)}
+
+  /* ---------- readout and map controls ---------- */
+  .readout{
+    position:fixed;z-index:1000;left:12px;bottom:12px;max-width:calc(100% - 140px);padding:.35rem .75rem;border-radius:99px;
+    background:rgba(255,250,242,.94);box-shadow:var(--shadow);font-size:.78rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)
+  }
+  .locate-btn{width:34px;height:34px;background:#fff;cursor:pointer;display:grid;place-items:center;border:2px solid rgba(0,0,0,.2) !important}
+  .locate-btn:hover{background:#f4f4f4}
+  .locate-btn svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:2}
+  .leaflet-control-layers-expanded{font:500 .85rem Inter,sans-serif}
+  .leaflet-tooltip.map-label{background:#fffaf2;border:0;box-shadow:0 2px 6px rgba(60,30,10,.3);color:var(--rust);font:600 .78rem Inter,sans-serif;padding:2px 7px}
+  .leaflet-tooltip.map-label::before{display:none}
+  .leaflet-tooltip.plan-label{color:var(--plan)}
+  .walk-pop .leaflet-popup-content-wrapper{border-radius:12px;background:#fffaf2}
+  .walk-pop .leaflet-popup-tip{background:#fffaf2}
+  .walk-pop .leaflet-popup-content{margin:.75rem 1rem;font:400 .85rem/1.4 Inter,sans-serif;display:flex;flex-direction:column;gap:.15rem;min-width:150px}
+  .walk-pop strong{font:700 1.05rem/1.2 Fraunces,Georgia,serif;color:var(--ink)}
+  .walk-pop .area{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-deep)}
+  .walk-pop span{color:var(--ink-soft)}
+  .walk-pop a{margin-top:.3rem;font-weight:600;color:var(--ochre-deep);text-decoration:none}
+  .walk-pop a:hover{text-decoration:underline}
+
+  /* ---------- phones: the panel becomes a bar along the top that opens downwards ---------- */
+  @media (max-width:700px){
+    .panel{top:8px;left:8px;right:56px;width:auto;max-height:calc(100% - 70px)}
+    .panel-head{padding:.55rem .6rem .55rem .9rem}
+    .panel-head h1{font-size:1.1rem}
+    .readout{left:8px;bottom:26px;max-width:calc(100% - 110px);font-size:.72rem}
+    .leaflet-top.leaflet-right{top:0}
+  }
