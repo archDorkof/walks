@@ -5,6 +5,18 @@
       "note": "Also called Sunnyside or Wombat Canyon. Newnes Plateau, Gardens of Stone National Park.",
       "lat": -33.2875,
       "lon": 150.159
+    },
+    {
+      "name": "Lost City",
+      "note": "Pagoda amphitheatre on the Newnes Plateau, Gardens of Stone State Conservation Area. Lost City walking track links Lost City lookout and Lost City North lookout.",
+      "lat": -33.4178,
+      "lon": 150.1723
+    },
+    {
+      "name": "Deep Pass",
+      "note": "Walk-in camping area about 1 km from the carpark, Newnes Plateau, Gardens of Stone.",
+      "lat": -33.3403,
+      "lon": 150.308
     }
   ]
 }
