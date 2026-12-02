@@ -35,6 +35,12 @@
       "note": "Trig station (TS7138) on top of Genowlan Mountain, about 1040 m. The Valley of the Dinosaurs starts about 300 m north.",
       "lat": -33.1193,
       "lon": 150.0564
+    },
+    {
+      "name": "The Grotto",
+      "note": "Near the Ultimate Slot and the north end of the Valley of the Dinosaurs, Genowlan Mountain. GR 251 326 (Glen Alice).",
+      "lat": -33.1101,
+      "lon": 150.0547
     }
   ]
 }
