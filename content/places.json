@@ -23,6 +23,18 @@
       "note": "Pagoda canyon on Genowlan Mountain, Mugii Murum-ban State Conservation Area. Marker is the south entry below Pagoda Lookout; the canyon runs about 600 m north.",
       "lat": -33.1158,
       "lon": 150.0562
+    },
+    {
+      "name": "Ultimate Slot",
+      "note": "Slot canyon off the fire trail near the north end of the Valley of the Dinosaurs, Genowlan Mountain.",
+      "lat": -33.1124,
+      "lon": 150.0554
+    },
+    {
+      "name": "Genowlan Trig",
+      "note": "Trig station (TS7138) on top of Genowlan Mountain, about 1040 m. The Valley of the Dinosaurs starts about 300 m north.",
+      "lat": -33.1193,
+      "lon": 150.0564
     }
   ]
 }
