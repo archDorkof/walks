@@ -1,0 +1,52 @@
+{
+  "places": [
+    {
+      "name": "Acoustic Canyon",
+      "note": "Also called Sunnyside or Wombat Canyon. Newnes Plateau, Gardens of Stone National Park.",
+      "lat": -33.2875,
+      "lon": 150.159
+    },
+    {
+      "name": "Lost City",
+      "note": "Pagoda amphitheatre on the Newnes Plateau, Gardens of Stone State Conservation Area. Lost City walking track links Lost City lookout and Lost City North lookout.",
+      "lat": -33.4178,
+      "lon": 150.1723
+    },
+    {
+      "name": "Deep Pass",
+      "note": "Walk-in camping area about 1 km from the carpark, Newnes Plateau, Gardens of Stone.",
+      "lat": -33.3403,
+      "lon": 150.308
+    },
+    {
+      "name": "Valley of the Dinosaurs",
+      "note": "Pagoda canyon on Genowlan Mountain, Mugii Murum-ban State Conservation Area. Marker is the south entry below Pagoda Lookout; the canyon runs about 600 m north.",
+      "lat": -33.1158,
+      "lon": 150.0562
+    },
+    {
+      "name": "Ultimate Slot",
+      "note": "Slot canyon off the fire trail near the north end of the Valley of the Dinosaurs, Genowlan Mountain.",
+      "lat": -33.1124,
+      "lon": 150.0554
+    },
+    {
+      "name": "Genowlan Trig",
+      "note": "Trig station (TS7138) on top of Genowlan Mountain, about 1040 m. The Valley of the Dinosaurs starts about 300 m north.",
+      "lat": -33.1193,
+      "lon": 150.0564
+    },
+    {
+      "name": "The Grotto",
+      "note": "Near the Ultimate Slot and the north end of the Valley of the Dinosaurs, Genowlan Mountain. GR 251 326 (Glen Alice).",
+      "lat": -33.1101,
+      "lon": 150.0547
+    },
+    {
+      "name": "Pagoda Lookout",
+      "note": "Lookout just before the Valley of the Dinosaurs, Genowlan Mountain.",
+      "lat": -33.1147,
+      "lon": 150.0569
+    }
+  ]
+}

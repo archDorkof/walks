@@ -604,6 +604,11 @@ ${groups}
 // The page itself is the same for every build; assets/map.js does the work in the browser.
 const MAP_COLOURS = ['#c4672d', '#1f7a8c', '#8e3b8a', '#2f7d32', '#b8264a', '#6b4f2a', '#d18a00', '#3b5bab'];
 function mapPage(walks) {
+  // Points of interest from content/places.json (name, lat, lon, optional note), marked on the map.
+  const placesFile = path.join(ROOT, 'content/places.json');
+  const places = (fs.existsSync(placesFile) ? readJSON(placesFile).places || [] : [])
+    .filter(p => p && p.name && Number.isFinite(+p.lat) && Number.isFinite(+p.lon))
+    .map(p => ({ name: String(p.name), note: String(p.note || ''), lat: +p.lat, lon: +p.lon }));
   const data = walks.filter(w => w.map && w.map.gpx && fs.existsSync(path.join(ROOT, w.map.gpx.replace(/^\//, ''))))
     .map((w, i) => ({
       slug: w.slug, title: w.title, area: w.area || '', gpx: w.map.gpx,
@@ -645,6 +650,9 @@ ${LEAFLET_CSS}
     <h2>Walks <label class="all"><input type="checkbox" id="show-all" checked> Show all</label></h2>
     <ul class="list" id="walk-list"></ul>
     <div class="row"><button type="button" class="btn small" id="fit-all">Zoom to all walks</button></div>
+${places.length ? `
+    <h2>Places <label class="all"><input type="checkbox" id="show-places" checked> Show</label></h2>
+    <ul class="list" id="place-list"></ul>` : ''}
 
     <h2>Plan a route</h2>
     <p>Draw a line to measure a route. It's kept in this browser until you clear it.</p>
@@ -670,6 +678,7 @@ ${LEAFLET_CSS}
 <div class="readout" id="readout" aria-live="polite">Hover or tap the map for a grid reference</div>
 
 <script id="walk-data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script id="place-data" type="application/json">${JSON.stringify(places).replace(/</g, '\\u003c')}</script>
 ${LEAFLET_JS}
 <script src="/assets/map.js"></script>
 </body>

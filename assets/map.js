@@ -144,6 +144,42 @@
   syncAll();
   $('#fit-all').addEventListener('click', () => fitTo(shown().length ? shown() : Object.values(layers)));
 
+  // ---------- places (content/places.json) ----------
+  const PLACES = JSON.parse(document.getElementById('place-data')?.textContent || '[]');
+  const placeLayer = L.featureGroup();
+  const placeList = $('#place-list'), showPlaces = $('#show-places');
+  PLACES.forEach(p => {
+    const ll = L.latLng(p.lat, p.lon);
+    const m = L.marker(ll, { icon: L.divIcon({ className: 'place-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: p.name })
+      .bindTooltip(p.name, { permanent: true, direction: 'right', offset: [8, 0], className: 'map-label place-label' })
+      .addTo(placeLayer);
+    m.on('click', e => {
+      if (planning) { plan.push(e.latlng); drawPlan(); return; }
+      L.popup({ className: 'walk-pop', offset: [0, -6] }).setLatLng(ll).setContent(
+        `<span class="area">Place</span><strong>${h(p.name)}</strong>${p.note ? `<span>${h(p.note)}</span>` : ''}<span>GR ${mga(p.lat, p.lon).gr} · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span>`
+      ).openOn(map);
+    });
+    if (placeList) {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="swatch place-swatch"></span><span class="name">${h(p.name)}</span><button type="button" class="zoom" aria-label="Zoom to ${h(p.name)}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>`;
+      li.querySelector('.zoom').addEventListener('click', () => {
+        if (showPlaces && !showPlaces.checked) { showPlaces.checked = true; placeLayer.addTo(map); store.set('map-places-hidden', false); }
+        map.setView(ll, Math.max(map.getZoom(), 14));
+        if (matchMedia('(max-width: 700px)').matches) setOpen(false);
+      });
+      placeList.append(li);
+    }
+  });
+  const placesHidden = store.get('map-places-hidden') === true;
+  if (showPlaces) {
+    showPlaces.checked = !placesHidden;
+    showPlaces.addEventListener('change', () => {
+      showPlaces.checked ? placeLayer.addTo(map) : placeLayer.remove();
+      store.set('map-places-hidden', !showPlaces.checked);
+    });
+  }
+  if (!placesHidden) placeLayer.addTo(map);
+
   // Start where the address says (#zoom/lat/lon), else showing every walk.
   const hash = /^#(\d+)\/(-?[\d.]+)\/(-?[\d.]+)$/.exec(location.hash);
   if (hash) map.setView([+hash[2], +hash[3]], +hash[1]);

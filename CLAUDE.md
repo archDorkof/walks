@@ -6,7 +6,7 @@ This repo is **walks.mawt.info**: Matt's record of bushwalks around Mudgee, NSW 
 
 - One walk = one file: `content/walks/<walk-slug>.json`. Its photos, map and GPX go in `media/<walk-slug>/`.
 - `build.mjs` turns the JSON into the walk page **and** the home page card. Vercel runs it on every push.
-- `build.mjs` also writes the planning map at `/map` (`assets/map.js`, `assets/map.css`): every published walk's GPX on a full-screen topo map, with grid references, a route-drawing tool and a GPX viewer. New walks appear on it automatically.
+- `build.mjs` also writes the planning map at `/map` (`assets/map.js`, `assets/map.css`): every published walk's GPX on a full-screen topo map, with grid references, a route-drawing tool and a GPX viewer. New walks appear on it automatically. To mark a place of interest on it (a canyon, lookout, campsite), add `{ "name", "note", "lat", "lon" }` to `content/places.json`. Never add cultural sites.
 - `content/site.json` holds the home page text. You don't need to touch it to add a walk.
 - `tools/route_map.py` draws a walk's route onto a topo map PDF (run by hand, not part of the build).
 - `.pages.yml` configures Pages CMS (app.pagescms.org), which Matt uses to edit walks after they're added.

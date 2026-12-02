@@ -92,3 +92,9 @@
     .readout{left:8px;bottom:26px;max-width:calc(100% - 110px);font-size:.72rem}
     .leaflet-top.leaflet-right{top:0}
   }
+
+  /* Places (content/places.json): a dark diamond with a label */
+  .place-pin span{display:block;width:13px;height:13px;margin:2.5px;background:#2a211b;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .leaflet-tooltip.place-label{color:var(--ink)}
+  .place-swatch{width:12px;height:12px;border-radius:0;transform:rotate(45deg);margin:0 .5rem 0 .75rem;background:#2a211b}
+  #place-list li{padding:.32rem 0}
