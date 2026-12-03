@@ -1,0 +1,150 @@
+{
+  "title": "The Common",
+  "slug": "the-common",
+  "published": true,
+  "order": 7,
+  "area": "Western edge of Mudgee",
+  "lede": "Four walks on the mountain bike trails and fire trails at the Mudgee Common, from a short stroll to the climb up Mount Misery.",
+  "description": "Four walks at the Mudgee Common, a mountain bike area on the western edge of town: the northern and southern boundaries, the Red Light Climb on fire trail, and a 425 m climb on single track to Mount Misery.",
+  "hero_image": "/media/mount-misery/view-from-mount-misery.jpg",
+  "hero_alt": "Four walkers standing in tall grass on Mount Misery, looking out over the town of Mudgee and the farmland beyond",
+  "card": {
+    "area_tag": "Mudgee",
+    "image": "/media/mount-misery/running-down-to-mudgee.jpg",
+    "image_alt": "A group of runners and their dogs heading down a dirt fire trail past a communication tower, with Mudgee spread out below at sunrise",
+    "blurb": "A mountain bike area on the edge of town with four walks, from a short stroll to the northern boundary to a 425 m climb up Mount Misery.",
+    "tags": [
+      "Walking area",
+      "MTB trails",
+      "Views of town"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Region",
+      "value": "Mudgee Common, western edge of Mudgee"
+    },
+    {
+      "label": "Distance",
+      "value": "Four walks, 800 m–4.1 km one way"
+    },
+    {
+      "label": "Time",
+      "value": "[X]"
+    },
+    {
+      "label": "Climb",
+      "value": "Up to about 425 m (Mount Misery Climb)"
+    },
+    {
+      "label": "Grade",
+      "value": "[X]"
+    },
+    {
+      "label": "Walk type",
+      "value": "Mountain bike single track and fire trail; Return the same way"
+    },
+    {
+      "label": "Highlights",
+      "value": "Views over Mudgee, Mount Misery, the communication towers"
+    },
+    {
+      "label": "Dogs",
+      "value": "Allowed on a lead"
+    },
+    {
+      "label": "Map",
+      "value": "Mudgee 8832-4N 1:25,000"
+    }
+  ],
+  "intro": "The Common is a mountain bike area right on the western edge of town, with loads of tracks built for riding. It's also a handy place to walk. There are far more tracks than you could ever list, so this page keeps it simple with four walks, from a short stroll to the northern boundary to a solid climb all the way up Mount Misery. Watch out for riders and the jumps.",
+  "getting_there": {
+    "intro": "The Common is on Common Road, off Bellevue Road on the western edge of Mudgee.",
+    "options": [
+      {
+        "tag": "From Mudgee",
+        "heading": "Common Road",
+        "text": "Head west out of town to Bellevue Road, then turn onto Common Road. The entry gate is about 250 m along, at the end of the bitumen. Parking is informal, just outside the gate. All four walks start from here."
+      }
+    ],
+    "note": "The gate is locked to vehicles. This is a shared area, so expect mountain bikers on most tracks, especially on weekends."
+  },
+  "walk_intro": "There's no single route here. Pick one of the four walks with the buttons on the map below, or explore the other tracks. All four start at the gate on Common Road, and the distances are one way, so double them to walk back the way you came. Most tracks are shared with bikes, but a few are bike only, so follow the signs.",
+  "stops": [
+    {
+      "kicker": "Start",
+      "heading": "The gate on Common Road",
+      "text": "All four walks start at the entry gate at the end of Common Road. From here the tracks spread out west and south up the hill into the bush.",
+      "highlight": false,
+      "image_tall": false
+    },
+    {
+      "kicker": "800 m one way",
+      "heading": "North Boundary",
+      "text": "The shortest of the four heads north along the eastern edge of the Common to its northern boundary, where there's a bit of a view.",
+      "highlight": false,
+      "image_tall": false
+    },
+    {
+      "kicker": "1.3 km one way",
+      "heading": "South Boundary",
+      "text": "This one heads south-west along the creek to the southern boundary of the Common, with a different view of Mount Misery from the one you get from town.",
+      "highlight": false,
+      "image_tall": false
+    },
+    {
+      "kicker": "Highlight · 2.7 km one way",
+      "heading": "Red Light Climb",
+      "text": "The Red Light Climb rises about 170 m along fire trails. It heads west up the hill and then along the northern edge of Avisford Nature Reserve to its north-west corner.",
+      "highlight": true,
+      "image_tall": false
+    },
+    {
+      "kicker": "Highlight · 4.1 km one way",
+      "heading": "Mount Misery Climb",
+      "text": "The big one climbs about 425 m, mostly on mountain bike single track. Watch out for the wooden jumps and for riders screaming down the mountain. The views of town open up as you rise. The track takes you past the true summit of Mount Misery, then leaves you at the communication towers overlooking Mudgee.\n\nThe communication towers are also the top of the [Mount Misery](/mount-misery/) walk from Rifle Range Road, so you could come up one way and go down the other with a car shuffle.",
+      "highlight": true,
+      "image": "/media/mount-misery/view-from-mount-misery.jpg",
+      "image_alt": "Four walkers standing in tall grass on Mount Misery, looking out over the town of Mudgee and the farmland beyond",
+      "caption": "Mudgee from Mount Misery",
+      "image_tall": false
+    }
+  ],
+  "map": {
+    "image": "/media/the-common/route-map.jpg",
+    "alt": "Topographic map of the Mudgee Common showing four walks from the gate at the end of Common Road: north to the northern boundary, south-west along the creek to the southern boundary, the Red Light Climb west along the northern edge of Avisford Nature Reserve, and the Mount Misery Climb south-west past the Mount Misery summit to the communication tower",
+    "caption": "Approximate routes. Base map: Mudgee 8832-4N topographic map.",
+    "gpx": "/media/the-common/the-common.gpx",
+    "pdf": "/media/the-common/mudgee-route.pdf",
+    "pdf_blank": "/media/the-common/mudgee-blank.pdf",
+    "track_buttons": true,
+    "hide_gpx_download": true
+  },
+  "tips": [
+    {
+      "icon": "warning",
+      "heading": "Mountain bikes",
+      "text": "This is a mountain bike area. Keep an ear out for riders, especially coming downhill, and step off the track to let them pass. Watch out for the wooden jumps and other features built into the tracks."
+    },
+    {
+      "icon": "compass",
+      "heading": "Navigation",
+      "text": "There are loads of tracks crossing each other, so it's easy to take a wrong turn. Use the map above, and if you end up somewhere else, just head downhill towards town."
+    },
+    {
+      "icon": "info",
+      "heading": "Dogs",
+      "text": "Dogs are allowed on a lead. Bring bags and take everything home with you."
+    },
+    {
+      "icon": "water",
+      "heading": "Water",
+      "text": "There's no water at the Common. Carry what you'll need, especially for the climb up Mount Misery on a hot day."
+    },
+    {
+      "icon": "hand",
+      "heading": "Respect the Country",
+      "text": "This is Wiradjuri Country. Look after the bush and stay on the tracks. Leave no trace."
+    }
+  ]
+}
