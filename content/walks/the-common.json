@@ -4,14 +4,14 @@
   "published": true,
   "order": 7,
   "area": "Western edge of Mudgee",
-  "lede": "Four walks on the mountain bike trails and fire trails at the Mudgee Common, from a short stroll to the climb up Mount Misery.",
+  "lede": "Four walks on the mountain bike tracks and fire trails at the Mudgee Common, from a short stroll to the climb up Mount Misery.",
   "description": "Four walks at the Mudgee Common, a mountain bike area on the western edge of town: the northern and southern boundaries, the Red Light Climb on fire trail, and a 425 m climb on single track to Mount Misery.",
-  "hero_image": "/media/mount-misery/view-from-mount-misery.jpg",
-  "hero_alt": "Four walkers standing in tall grass on Mount Misery, looking out over the town of Mudgee and the farmland beyond",
+  "hero_image": "/media/the-common/northern-boundary-sunset.jpg",
+  "hero_alt": "Sunset over Mudgee from a grassy hill on the northern boundary of the Common, with gum trees, houses on the edge of town and the ranges beyond, and a walker standing on the right",
   "card": {
     "area_tag": "Mudgee",
-    "image": "/media/mount-misery/running-down-to-mudgee.jpg",
-    "image_alt": "A group of runners and their dogs heading down a dirt fire trail past a communication tower, with Mudgee spread out below at sunrise",
+    "image": "/media/the-common/pointing-out-mudgee-from-mount-misery.jpg",
+    "image_alt": "Two walkers seen from behind on Mount Misery, pointing out over the bush and the town of Mudgee spread across the valley below",
     "blurb": "A mountain bike area on the edge of town with four walks, from a short stroll to the northern boundary to a 425 m climb up Mount Misery.",
     "tags": [
       "Walking area",
@@ -57,33 +57,39 @@
       "value": "Mudgee 8832-4N 1:25,000"
     }
   ],
-  "intro": "The Common is a mountain bike area right on the western edge of town, with loads of tracks built for riding. It's also a handy place to walk. There are far more tracks than you could ever list, so this page keeps it simple with four walks, from a short stroll to the northern boundary to a solid climb all the way up Mount Misery. Watch out for riders and the jumps.",
+  "intro": "The Common is a mountain bike area right on the western edge of town, with loads of tracks built for riding. It's also a handy place to walk. There are far more tracks than you could ever list, so this page keeps it simple with four walks, from a short stroll to the northern boundary to a solid climb all the way up Mount Misery. Watch out for riders and the jumps, and keep an eye out for echidnas.",
   "getting_there": {
     "intro": "The Common is on Common Road, off Bellevue Road on the western edge of Mudgee.",
     "options": [
       {
         "tag": "From Mudgee",
         "heading": "Common Road",
-        "text": "Head west out of town to Bellevue Road, then turn onto Common Road. The entry gate is about 250 m along, at the end of the bitumen. Parking is informal, just outside the gate. All four walks start from here."
+        "text": "Head west out of town to Bellevue Road, then turn onto Common Road. The trail head and parking are by the entry gate, about 250 m along at the end of the bitumen. All four walks start from here."
       }
     ],
     "note": "The gate is locked to vehicles. This is a shared area, so expect mountain bikers on most tracks, especially on weekends."
   },
-  "walk_intro": "There's no single route here. Pick one of the four walks with the buttons on the map below, or explore the other tracks. All four start at the gate on Common Road, and the distances are one way, so double them to walk back the way you came. Most tracks are shared with bikes, but a few are bike only, so follow the signs.",
+  "walk_intro": "There's no single route here. Pick one of the four walks with the buttons on the map below, or explore the other tracks. All four start at the gate on Common Road, and the distances are one way, so double them to walk back the way you came. Most tracks are shared with bikes, but a few are bike only, so follow the signs. For the rest of the tracks, [download the Mudgee Common MTB trails map (PDF)](/media/the-common/mudgee-common-mtb-trails.pdf).",
   "stops": [
     {
       "kicker": "Start",
       "heading": "The gate on Common Road",
-      "text": "All four walks start at the entry gate at the end of Common Road. From here the tracks spread out west and south up the hill into the bush.",
+      "text": "All four walks start at the trail head by the entry gate at the end of Common Road. From here the tracks spread out west and south up the hill into the bush. The Mudgee Common MTB trails map shows every named track, with its difficulty for riders.",
       "highlight": false,
-      "image_tall": false
+      "image_tall": true,
+      "image": "/media/the-common/mudgee-common-mtb-trails.jpg",
+      "image_alt": "The Mudgee Common MTB Trails map, showing the trail head and parking on Common Road and dozens of named tracks graded easy, medium, hard and extreme, with fire trails running through them",
+      "caption": "The Mudgee Common MTB trails map"
     },
     {
-      "kicker": "800 m one way",
+      "kicker": "Highlight · 800 m one way",
       "heading": "North Boundary",
-      "text": "The shortest of the four heads north along the eastern edge of the Common to its northern boundary, where there's a bit of a view.",
-      "highlight": false,
-      "image_tall": false
+      "text": "The shortest of the four heads north along the eastern edge of the Common to its northern boundary. It's a grassy hilltop with a bit of a view back over the edge of town and across to the ranges, and a good spot for sunset.",
+      "highlight": true,
+      "image_tall": false,
+      "image": "/media/the-common/northern-boundary-sunset.jpg",
+      "image_alt": "Sunset over Mudgee from a grassy hill on the northern boundary of the Common, with gum trees, houses on the edge of town and the ranges beyond, and a walker standing on the right",
+      "caption": "Sunset over Mudgee from the northern boundary"
     },
     {
       "kicker": "1.3 km one way",
@@ -93,20 +99,23 @@
       "image_tall": false
     },
     {
-      "kicker": "Highlight · 2.7 km one way",
+      "kicker": "2.7 km one way",
       "heading": "Red Light Climb",
       "text": "The Red Light Climb rises about 170 m along fire trails. It heads west up the hill and then along the northern edge of Avisford Nature Reserve to its north-west corner.",
-      "highlight": true,
-      "image_tall": false
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/the-common/common-echidna.jpg",
+      "image_alt": "An echidna curled up with its cream and black spines out, tucked against a rock beside a dirt track",
+      "caption": "An echidna beside the track"
     },
     {
       "kicker": "Highlight · 4.1 km one way",
       "heading": "Mount Misery Climb",
-      "text": "The big one climbs about 425 m, mostly on mountain bike single track. Watch out for the wooden jumps and for riders screaming down the mountain. The views of town open up as you rise. The track takes you past the true summit of Mount Misery, then leaves you at the communication towers overlooking Mudgee.\n\nThe communication towers are also the top of the [Mount Misery](/mount-misery/) walk from Rifle Range Road, so you could come up one way and go down the other with a car shuffle.",
+      "text": "The big one climbs about 425 m, mostly on mountain bike single track. It heads up the MTB track called Ant Hill, so watch out for the wooden jumps and for riders screaming down the mountain. The views of town open up as you rise. The track takes you past the true summit of Mount Misery, then leaves you at the communication towers overlooking Mudgee. [Download the GPX for this climb](/media/the-common/mount-misery-climb.gpx).\n\nThe communication towers are also the top of the [Mount Misery](/mount-misery/) walk from Rifle Range Road, so you could come up one way and go down the other with a car shuffle.",
       "highlight": true,
-      "image": "/media/mount-misery/view-from-mount-misery.jpg",
-      "image_alt": "Four walkers standing in tall grass on Mount Misery, looking out over the town of Mudgee and the farmland beyond",
-      "caption": "Mudgee from Mount Misery",
+      "image": "/media/the-common/pointing-out-mudgee-from-mount-misery.jpg",
+      "image_alt": "Two walkers seen from behind on Mount Misery, pointing out over the bush and the town of Mudgee spread across the valley below",
+      "caption": "Pointing out Mudgee from Mount Misery",
       "image_tall": false
     }
   ],
@@ -119,6 +128,10 @@
     "pdf_blank": "/media/the-common/mudgee-blank.pdf",
     "track_buttons": true,
     "hide_gpx_download": true
+  },
+  "band": {
+    "image": "/media/the-common/single-track-in-the-rain.jpg",
+    "quote": "Loads of tracks to explore, built for riding."
   },
   "tips": [
     {
