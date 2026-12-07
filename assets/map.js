@@ -205,40 +205,47 @@
   $('#fit-all').addEventListener('click', () => fitTo(shown().length ? shown() : Object.values(layers)));
 
   // ---------- places (content/places.json) ----------
+  // Each place has its own tick box, like the walks, plus "Show all".
   const PLACES = JSON.parse(document.getElementById('place-data')?.textContent || '[]');
-  const placeLayer = L.featureGroup();
   const placeList = $('#place-list'), showPlaces = $('#show-places');
+  // Places hidden in this browser, by name. (Before each place had its own box, one setting hid them all.)
+  const hiddenPlaces = new Set(store.get('map-places-hidden-list') || (store.get('map-places-hidden') === true ? PLACES.map(p => p.name) : []));
+  const savePlaces = () => store.set('map-places-hidden-list', [...hiddenPlaces]);
+  const syncPlaces = () => {
+    if (!showPlaces) return;
+    showPlaces.checked = hiddenPlaces.size === 0;
+    showPlaces.indeterminate = hiddenPlaces.size > 0 && hiddenPlaces.size < PLACES.length;
+  };
+  const setPlace = (p, show) => {
+    show ? (hiddenPlaces.delete(p.name), p.marker.addTo(map)) : (hiddenPlaces.add(p.name), p.marker.remove());
+    if (p.box) p.box.checked = show;
+  };
   PLACES.forEach(p => {
     const ll = L.latLng(p.lat, p.lon);
-    const m = L.marker(ll, { icon: L.divIcon({ className: 'place-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: p.name })
-      .bindTooltip(p.name, { permanent: true, direction: 'right', offset: [8, 0], className: 'map-label place-label' })
-      .addTo(placeLayer);
-    m.on('click', e => {
+    p.marker = L.marker(ll, { icon: L.divIcon({ className: 'place-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: p.name })
+      .bindTooltip(p.name, { permanent: true, direction: 'right', offset: [8, 0], className: 'map-label place-label' });
+    p.marker.on('click', e => {
       if (planning) { plan.push(e.latlng); drawPlan(); return; }
       L.popup({ className: 'walk-pop', offset: [0, -6] }).setLatLng(ll).setContent(
         `<span class="area">Place</span><strong>${h(p.name)}</strong>${p.note ? `<span>${h(p.note)}</span>` : ''}<span>GR ${mga(p.lat, p.lon).gr} · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span>`
       ).openOn(map);
     });
+    if (!hiddenPlaces.has(p.name)) p.marker.addTo(map);
     if (placeList) {
       const li = document.createElement('li');
-      li.innerHTML = `<span class="swatch place-swatch"></span><span class="name">${h(p.name)}</span><button type="button" class="zoom" aria-label="Zoom to ${h(p.name)}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>`;
+      li.innerHTML = `<label><input type="checkbox"${hiddenPlaces.has(p.name) ? '' : ' checked'}><span class="swatch place-swatch"></span><span class="name">${h(p.name)}</span></label><button type="button" class="zoom" title="Zoom to ${h(p.name)}" aria-label="Zoom to ${h(p.name)}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>`;
+      p.box = li.querySelector('input');
+      p.box.addEventListener('change', () => { setPlace(p, p.box.checked); savePlaces(); syncPlaces(); });
       li.querySelector('.zoom').addEventListener('click', () => {
-        if (showPlaces && !showPlaces.checked) { showPlaces.checked = true; placeLayer.addTo(map); store.set('map-places-hidden', false); }
+        if (hiddenPlaces.has(p.name)) { setPlace(p, true); savePlaces(); syncPlaces(); }
         map.setView(ll, Math.max(map.getZoom(), 14));
         if (matchMedia('(max-width: 700px)').matches) setOpen(false);
       });
       placeList.append(li);
     }
   });
-  const placesHidden = store.get('map-places-hidden') === true;
-  if (showPlaces) {
-    showPlaces.checked = !placesHidden;
-    showPlaces.addEventListener('change', () => {
-      showPlaces.checked ? placeLayer.addTo(map) : placeLayer.remove();
-      store.set('map-places-hidden', !showPlaces.checked);
-    });
-  }
-  if (!placesHidden) placeLayer.addTo(map);
+  if (showPlaces) showPlaces.addEventListener('change', () => { PLACES.forEach(p => setPlace(p, showPlaces.checked)); savePlaces(); syncPlaces(); });
+  syncPlaces();
 
   // Start where the address says (#zoom/lat/lon), else showing every walk.
   const hash = /^#(\d+)\/(-?[\d.]+)\/(-?[\d.]+)$/.exec(location.hash);

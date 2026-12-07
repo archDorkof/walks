@@ -651,7 +651,7 @@ ${LEAFLET_CSS}
     <ul class="list" id="walk-list"></ul>
     <div class="row"><button type="button" class="btn small" id="fit-all">Zoom to all walks</button></div>
 ${places.length ? `
-    <h2>Places <label class="all"><input type="checkbox" id="show-places" checked> Show</label></h2>
+    <h2>Places <label class="all"><input type="checkbox" id="show-places" checked> Show all</label></h2>
     <ul class="list" id="place-list"></ul>` : ''}
 
     <h2>Plan a route</h2>
