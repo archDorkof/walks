@@ -651,7 +651,7 @@ ${LEAFLET_CSS}
     <ul class="list" id="walk-list"></ul>
     <div class="row"><button type="button" class="btn small" id="fit-all">Zoom to all walks</button></div>
 ${places.length ? `
-    <h2>Places <label class="all"><input type="checkbox" id="show-places" checked> Show</label></h2>
+    <h2>Places <label class="all"><input type="checkbox" id="show-places" checked> Show all</label></h2>
     <ul class="list" id="place-list"></ul>` : ''}
 
     <h2>Plan a route</h2>
@@ -671,7 +671,7 @@ ${places.length ? `
     <div class="row"><label class="btn small file-btn">Open a GPX file<input type="file" id="gpx-file" accept=".gpx,application/gpx+xml" multiple></label></div>
     <ul class="list" id="my-files"></ul>
 
-    <p class="small-print">Switch to aerial photos with the layers button. Grid references are MGA (zone 55 west of 150°&nbsp;E, zone 56 east), as on NSW topo maps. Planned distances are straight lines between points. Always carry a paper map and check <a href="https://www.nationalparks.nsw.gov.au/alerts/alerts-list" target="_blank" rel="noopener">NSW National Parks alerts</a>.</p>
+    <p class="small-print">Switch to aerial photos with the layers button. The target button shows where you are and follows you as you walk (your location stays on your device). Grid references are MGA (zone 55 west of 150°&nbsp;E, zone 56 east), as on NSW topo maps. Planned distances are straight lines between points. Always carry a paper map and check <a href="https://www.nationalparks.nsw.gov.au/alerts/alerts-list" target="_blank" rel="noopener">NSW National Parks alerts</a>.</p>
   </div>
 </aside>
 

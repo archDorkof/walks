@@ -47,6 +47,36 @@
       "note": "Lookout just before the Valley of the Dinosaurs, Genowlan Mountain.",
       "lat": -33.1147,
       "lon": 150.0569
+    },
+    {
+      "name": "Stargate Tunnel",
+      "note": "Tunnel through the rock into a gully of tree ferns, near McLeans Pass, Gardens of Stone National Park. Reached on the McLeans Pass walk.",
+      "lat": -33.23631,
+      "lon": 150.10802
+    },
+    {
+      "name": "Mercurys Boot",
+      "note": "Boot-shaped rock on the Capertee cliffline near Baal Bone Gap, Gardens of Stone National Park. Reached on the Mercurys Boot walk.",
+      "lat": -33.2353,
+      "lon": 150.09201
+    },
+    {
+      "name": "Munghorn Gap",
+      "note": "Castle Rocks walk carpark on Wollar Road, Munghorn Gap Nature Reserve.",
+      "lat": -32.41356,
+      "lon": 149.82547
+    },
+    {
+      "name": "Coolah Tops",
+      "note": "The Barracks Campground, Coolah Tops National Park.",
+      "lat": -31.73083,
+      "lon": 150.015
+    },
+    {
+      "name": "Lucky Point",
+      "note": "Gold-rush diggings on the Turon River near Sofala.",
+      "lat": -33.07562,
+      "lon": 149.68555
     }
   ]
 }
