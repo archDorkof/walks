@@ -671,7 +671,7 @@ ${places.length ? `
     <div class="row"><label class="btn small file-btn">Open a GPX file<input type="file" id="gpx-file" accept=".gpx,application/gpx+xml" multiple></label></div>
     <ul class="list" id="my-files"></ul>
 
-    <p class="small-print">Switch to aerial photos with the layers button. Grid references are MGA (zone 55 west of 150°&nbsp;E, zone 56 east), as on NSW topo maps. Planned distances are straight lines between points. Always carry a paper map and check <a href="https://www.nationalparks.nsw.gov.au/alerts/alerts-list" target="_blank" rel="noopener">NSW National Parks alerts</a>.</p>
+    <p class="small-print">Switch to aerial photos with the layers button. The target button shows where you are and follows you as you walk (your location stays on your device). Grid references are MGA (zone 55 west of 150°&nbsp;E, zone 56 east), as on NSW topo maps. Planned distances are straight lines between points. Always carry a paper map and check <a href="https://www.nationalparks.nsw.gov.au/alerts/alerts-list" target="_blank" rel="noopener">NSW National Parks alerts</a>.</p>
   </div>
 </aside>
 
