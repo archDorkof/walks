@@ -6,12 +6,12 @@
   "area": "South-western edge of Mudgee",
   "lede": "A quick walk up Colliers Hill to three power poles on the top, with views over South Mudgee.",
   "description": "A 1.8 km loop up Colliers Hill from Henry Bayly Drive, Mudgee, to the three power poles on top, with views over South Mudgee. Tracks also link it to Redbank Dam. Grade 2, about 1 hour.",
-  "hero_image": "/media/three-poles/route-map.jpg",
-  "hero_alt": "Topographic map of Colliers Hill on the south-western edge of Mudgee, with the Three Poles loop in orange from the end of Henry Bayly Drive and the link to Redbank Dam in green",
+  "hero_image": "/media/three-poles/three-poles.jpg",
+  "hero_alt": "A black long-haired dog sitting on gravel in front of three tall timber power poles on top of Colliers Hill, with South Mudgee and the hills beyond",
   "card": {
     "area_tag": "Mudgee",
-    "image": "/media/three-poles/route-map.jpg",
-    "image_alt": "Topographic map of Colliers Hill on the south-western edge of Mudgee, with the Three Poles loop in orange from the end of Henry Bayly Drive and the link to Redbank Dam in green",
+    "image": "/media/three-poles/dog-in-the-wildflowers.jpg",
+    "image_alt": "A black long-haired dog sitting among purple wildflowers on the slope of Colliers Hill, with houses of South Mudgee and green paddocks below",
     "blurb": "A quick walk up Colliers Hill to the three power poles, with views over South Mudgee. Good before or after work, or with the dog.",
     "tags": [
       "Loop",
@@ -84,14 +84,20 @@
       "heading": "The three poles",
       "text": "Three power poles stand on top of Colliers Hill. Stop here for the view over South Mudgee before heading back down.",
       "highlight": true,
-      "image_tall": false
+      "image_tall": false,
+      "image": "/media/three-poles/three-poles.jpg",
+      "image_alt": "A black long-haired dog sitting on gravel in front of three tall timber power poles on top of Colliers Hill, with South Mudgee and the hills beyond",
+      "caption": "The three poles on top of Colliers Hill"
     },
     {
       "kicker": "Finish · about 1.8 km",
       "heading": "Back down to the start",
       "text": "Come back down the hill on a different track to the parking area.",
       "highlight": false,
-      "image_tall": false
+      "image_tall": false,
+      "image": "/media/three-poles/dog-in-the-wildflowers.jpg",
+      "image_alt": "A black long-haired dog sitting among purple wildflowers on the slope of Colliers Hill, with houses of South Mudgee and green paddocks below",
+      "caption": "Wildflowers on the slopes of Colliers Hill"
     },
     {
       "kicker": "Optional",
@@ -112,8 +118,8 @@
     "hide_gpx_download": true
   },
   "band": {
-    "image": "",
-    "quote": ""
+    "image": "/media/three-poles/bike-at-the-poles.jpg",
+    "quote": "Steep, but short."
   },
   "tips": [
     {
