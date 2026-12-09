@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="walks.mawt.info" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="-32.613453" lon="149.573197"><name>Start</name><type>start label-e</type></wpt>
+  <wpt lat="-32.621959" lon="149.577039"><name>Redbank Dam</name><type>label-e</type></wpt>
+  <trk>
+    <name>Three Poles loop</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>c4672d</color></line></extensions>
+    <trkseg>
+      <trkpt lat="-32.613453" lon="149.573197"/>
+      <trkpt lat="-32.613960" lon="149.573080"/>
+      <trkpt lat="-32.614095" lon="149.572962"/>
+      <trkpt lat="-32.614200" lon="149.572870"/>
+      <trkpt lat="-32.614240" lon="149.572870"/>
+      <trkpt lat="-32.614350" lon="149.572910"/>
+      <trkpt lat="-32.614399" lon="149.572959"/>
+      <trkpt lat="-32.614420" lon="149.572980"/>
+      <trkpt lat="-32.614580" lon="149.573240"/>
+      <trkpt lat="-32.615020" lon="149.573620"/>
+      <trkpt lat="-32.615100" lon="149.573640"/>
+      <trkpt lat="-32.615200" lon="149.573610"/>
+      <trkpt lat="-32.615290" lon="149.573550"/>
+      <trkpt lat="-32.615400" lon="149.573410"/>
+      <trkpt lat="-32.615500" lon="149.573390"/>
+      <trkpt lat="-32.615990" lon="149.573430"/>
+      <trkpt lat="-32.616660" lon="149.573440"/>
+      <trkpt lat="-32.616740" lon="149.573490"/>
+      <trkpt lat="-32.616890" lon="149.573720"/>
+      <trkpt lat="-32.617020" lon="149.574160"/>
+      <trkpt lat="-32.616630" lon="149.574870"/>
+      <trkpt lat="-32.616600" lon="149.574960"/>
+      <trkpt lat="-32.616620" lon="149.575060"/>
+      <trkpt lat="-32.616670" lon="149.575100"/>
+      <trkpt lat="-32.616677" lon="149.575101"/>
+      <trkpt lat="-32.616760" lon="149.575110"/>
+      <trkpt lat="-32.617950" lon="149.575150"/>
+      <trkpt lat="-32.618170" lon="149.575210"/>
+      <trkpt lat="-32.618420" lon="149.575230"/>
+      <trkpt lat="-32.618580" lon="149.575160"/>
+      <trkpt lat="-32.618621" lon="149.575122"/>
+      <trkpt lat="-32.618700" lon="149.575050"/>
+      <trkpt lat="-32.618840" lon="149.574860"/>
+      <trkpt lat="-32.618874" lon="149.574757"/>
+      <trkpt lat="-32.618900" lon="149.574680"/>
+      <trkpt lat="-32.618920" lon="149.574490"/>
+      <trkpt lat="-32.618880" lon="149.574300"/>
+      <trkpt lat="-32.618810" lon="149.574200"/>
+      <trkpt lat="-32.618740" lon="149.574190"/>
+      <trkpt lat="-32.618680" lon="149.574240"/>
+      <trkpt lat="-32.618630" lon="149.574350"/>
+      <trkpt lat="-32.618520" lon="149.574730"/>
+      <trkpt lat="-32.618420" lon="149.574850"/>
+      <trkpt lat="-32.618250" lon="149.574940"/>
+      <trkpt lat="-32.618233" lon="149.574941"/>
+      <trkpt lat="-32.617010" lon="149.575000"/>
+      <trkpt lat="-32.616930" lon="149.574970"/>
+      <trkpt lat="-32.616860" lon="149.574910"/>
+      <trkpt lat="-32.616830" lon="149.574810"/>
+      <trkpt lat="-32.616840" lon="149.574690"/>
+      <trkpt lat="-32.617080" lon="149.574340"/>
+      <trkpt lat="-32.617120" lon="149.574130"/>
+      <trkpt lat="-32.617110" lon="149.573870"/>
+      <trkpt lat="-32.617060" lon="149.573680"/>
+      <trkpt lat="-32.616960" lon="149.573490"/>
+      <trkpt lat="-32.616850" lon="149.573300"/>
+      <trkpt lat="-32.616740" lon="149.573183"/>
+      <trkpt lat="-32.616690" lon="149.573130"/>
+      <trkpt lat="-32.616530" lon="149.572870"/>
+      <trkpt lat="-32.616490" lon="149.572660"/>
+      <trkpt lat="-32.616460" lon="149.572620"/>
+      <trkpt lat="-32.616350" lon="149.572680"/>
+      <trkpt lat="-32.616210" lon="149.572880"/>
+      <trkpt lat="-32.615980" lon="149.572980"/>
+      <trkpt lat="-32.615340" lon="149.572790"/>
+      <trkpt lat="-32.614906" lon="149.572807"/>
+      <trkpt lat="-32.614840" lon="149.572810"/>
+      <trkpt lat="-32.614540" lon="149.572580"/>
+      <trkpt lat="-32.614230" lon="149.572570"/>
+      <trkpt lat="-32.614100" lon="149.572630"/>
+      <trkpt lat="-32.614013" lon="149.572795"/>
+      <trkpt lat="-32.614000" lon="149.572820"/>
+      <trkpt lat="-32.614000" lon="149.572860"/>
+      <trkpt lat="-32.614100" lon="149.572970"/>
+      <trkpt lat="-32.614095" lon="149.572962"/>
+      <trkpt lat="-32.613960" lon="149.573080"/>
+      <trkpt lat="-32.613460" lon="149.573195"/>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>Redbank Dam link</name>
+    <extensions><line xmlns="http://www.topografix.com/GPX/gpx_style/0/2"><color>5f7a5b</color></line></extensions>
+    <trkseg>
+      <trkpt lat="-32.613513" lon="149.573183"/>
+      <trkpt lat="-32.613960" lon="149.573080"/>
+      <trkpt lat="-32.614074" lon="149.572981"/>
+      <trkpt lat="-32.614095" lon="149.572962"/>
+      <trkpt lat="-32.614100" lon="149.572970"/>
+      <trkpt lat="-32.614000" lon="149.572860"/>
+      <trkpt lat="-32.614000" lon="149.572820"/>
+      <trkpt lat="-32.614039" lon="149.572746"/>
+      <trkpt lat="-32.614007" lon="149.572651"/>
+      <trkpt lat="-32.613966" lon="149.572592"/>
+      <trkpt lat="-32.613998" lon="149.572484"/>
+      <trkpt lat="-32.614233" lon="149.572425"/>
+      <trkpt lat="-32.614522" lon="149.572334"/>
+      <trkpt lat="-32.614852" lon="149.572340"/>
+      <trkpt lat="-32.614938" lon="149.572297"/>
+      <trkpt lat="-32.615005" lon="149.572098"/>
+      <trkpt lat="-32.615209" lon="149.571953"/>
+      <trkpt lat="-32.615281" lon="149.571980"/>
+      <trkpt lat="-32.615435" lon="149.571921"/>
+      <trkpt lat="-32.615602" lon="149.571911"/>
+      <trkpt lat="-32.616162" lon="149.571406"/>
+      <trkpt lat="-32.616456" lon="149.571433"/>
+      <trkpt lat="-32.616560" lon="149.571428"/>
+      <trkpt lat="-32.616957" lon="149.571610"/>
+      <trkpt lat="-32.617165" lon="149.571481"/>
+      <trkpt lat="-32.617313" lon="149.571192"/>
+      <trkpt lat="-32.617640" lon="149.571290"/>
+      <trkpt lat="-32.617950" lon="149.571310"/>
+      <trkpt lat="-32.618230" lon="149.571490"/>
+      <trkpt lat="-32.619108" lon="149.571870"/>
+      <trkpt lat="-32.619200" lon="149.571910"/>
+      <trkpt lat="-32.619160" lon="149.571950"/>
+      <trkpt lat="-32.619348" lon="149.571991"/>
+      <trkpt lat="-32.619390" lon="149.572000"/>
+      <trkpt lat="-32.620337" lon="149.572469"/>
+      <trkpt lat="-32.620360" lon="149.572480"/>
+      <trkpt lat="-32.620870" lon="149.572600"/>
+      <trkpt lat="-32.621468" lon="149.572727"/>
+      <trkpt lat="-32.621650" lon="149.572765"/>
+      <trkpt lat="-32.622022" lon="149.573032"/>
+      <trkpt lat="-32.622185" lon="149.573579"/>
+      <trkpt lat="-32.622126" lon="149.573793"/>
+      <trkpt lat="-32.622131" lon="149.574330"/>
+      <trkpt lat="-32.622022" lon="149.574603"/>
+      <trkpt lat="-32.622090" lon="149.574829"/>
+      <trkpt lat="-32.622000" lon="149.575118"/>
+      <trkpt lat="-32.621982" lon="149.575338"/>
+      <trkpt lat="-32.621909" lon="149.575612"/>
+      <trkpt lat="-32.621869" lon="149.575741"/>
+      <trkpt lat="-32.621878" lon="149.576186"/>
+      <trkpt lat="-32.621982" lon="149.576519"/>
+      <trkpt lat="-32.621927" lon="149.576803"/>
+      <trkpt lat="-32.621959" lon="149.577039"/>
+    </trkseg>
+  </trk>
+</gpx>
