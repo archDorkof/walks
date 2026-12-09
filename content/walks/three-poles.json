@@ -4,19 +4,20 @@
   "published": true,
   "order": 8,
   "area": "South-western edge of Mudgee",
-  "lede": "A short, steep loop up Colliers Hill from the end of Henry Bayly Drive, with views over Mudgee from the top.",
-  "description": "A 1.8 km loop up Colliers Hill from the end of Henry Bayly Drive on the south-western edge of Mudgee, with a 1.5 km track linking it to Redbank Dam. Quick enough for before or after work.",
+  "lede": "A quick walk up Colliers Hill to three power poles on the top, with views over South Mudgee.",
+  "description": "A 1.8 km loop up Colliers Hill from Henry Bayly Drive, Mudgee, to the three power poles on top, with views over South Mudgee. Tracks also link it to Redbank Dam. Grade 2, about 1 hour.",
   "hero_image": "/media/three-poles/route-map.jpg",
   "hero_alt": "Topographic map of Colliers Hill on the south-western edge of Mudgee, with the Three Poles loop in orange from the end of Henry Bayly Drive and the link to Redbank Dam in green",
   "card": {
     "area_tag": "Mudgee",
     "image": "/media/three-poles/route-map.jpg",
     "image_alt": "Topographic map of Colliers Hill on the south-western edge of Mudgee, with the Three Poles loop in orange from the end of Henry Bayly Drive and the link to Redbank Dam in green",
-    "blurb": "A short, steep loop up Colliers Hill to the Three Poles, right on the edge of town. Link it with Redbank Dam for a longer outing.",
+    "blurb": "A quick walk up Colliers Hill to the three power poles, with views over South Mudgee. Good before or after work, or with the dog.",
     "tags": [
       "Loop",
-      "Short and steep",
-      "Before or after work"
+      "About 1 hr",
+      "Before or after work",
+      "Dog friendly"
     ]
   },
   "facts": [
@@ -26,85 +27,89 @@
     },
     {
       "label": "Distance",
-      "value": "1.8 km loop, or 3.3 km with the Redbank Dam link"
+      "value": "1.8 km loop; Redbank Dam link 1.5 km one way"
     },
     {
       "label": "Time",
-      "value": "[X]"
+      "value": "About 1 hr"
     },
     {
       "label": "Grade",
-      "value": "[X]"
+      "value": "Grade 2 · Moderate"
     },
     {
       "label": "Walk type",
-      "value": "[X] fire trail and single track; Loop"
+      "value": "Track; Loop"
     },
     {
       "label": "Highlights",
-      "value": "The Three Poles, views over Mudgee"
+      "value": "The three poles, views over South Mudgee"
     },
     {
       "label": "Map",
       "value": "Mudgee 8832-4N 1:25,000"
     }
   ],
-  "intro": "Colliers Hill rises straight out of the south-western edge of Mudgee, and the Three Poles loop takes you to the top and back in [X]. [X: what the three poles are.] It's short and steep, so it's a good one for before or after work, and you can link it with Redbank Dam for a longer outing.",
+  "intro": "Colliers Hill rises right on the south-western edge of Mudgee, and three power poles stand on its top. It's a great spot for a quick walk with views over South Mudgee: ideal before or after work, or with the dog. Tracks wander all over the hill, so there's plenty more to explore once you know the loop.",
   "getting_there": {
-    "intro": "The walk starts at the end of Henry Bayly Drive on the south-western edge of Mudgee.",
+    "intro": "The walk starts at the parking area on Henry Bayly Drive, on the south-western edge of Mudgee.",
     "options": [
       {
         "tag": "From Mudgee",
         "heading": "Henry Bayly Drive",
-        "text": "Drive to the southern end of Henry Bayly Drive and park at the end of the road. [X: parking details.]"
+        "text": "Head to the southern end of Henry Bayly Drive and park in the parking area. The tracks start from there."
       },
       {
         "tag": "From Redbank Dam",
         "heading": "Old Reservoir Road",
-        "text": "You can also start from the Avisford Nature Reserve entrance at Redbank Dam on Old Reservoir Road, and take the 1.5 km link track north around the west side of Colliers Hill to the start of the loop."
+        "text": "You can also start at the Avisford Nature Reserve entrance at Redbank Dam on Old Reservoir Road and follow the tracks about 1.5 km north around the west side of Colliers Hill to the start of the loop."
       }
     ],
     "note": ""
   },
-  "walk_intro": "The loop climbs Colliers Hill from the end of Henry Bayly Drive to the communication tower on top and comes back down a different line. It's 1.8 km all up. [X: which way round, and which parts are fire trail and single track.]\n\nFor a longer walk, add the link track to Redbank Dam: 1.5 km each way around the west side of Colliers Hill, joining the [Redbank Dam & Waterworks Gully](/redbank-dam) walk.",
+  "walk_intro": "The loop climbs Colliers Hill from the parking area to the three power poles on top, then comes back down a different way. It's 1.8 km all up and takes about an hour. Use the buttons on the map to show the loop or the link to Redbank Dam.\n\nThere are faint tracks all over the hill. Some are very steep or hard to follow, but they're well worth it if you like to explore. The [Mudgee Trail Running map](/media/three-poles/mudgee-trail-running-map.pdf) (PDF) shows the main tracks and parking around Colliers Hill, Redbank and Mount Misery.",
   "stops": [
     {
       "kicker": "Start",
       "heading": "Henry Bayly Drive",
-      "text": "Start at the end of Henry Bayly Drive and head south up the hill. [X]",
+      "text": "Start at the parking area at the end of Henry Bayly Drive and head south up the hill. The Mudgee Trail Running map shows this as D, with the three poles at E.",
       "highlight": false,
-      "image_tall": false
+      "image_tall": false,
+      "image": "/media/three-poles/mudgee-trail-running-map.jpg",
+      "image_alt": "A Mudgee Trail Running map of the south-western edge of Mudgee, showing fire trail, single track and parking, with suggested routes lettered A to G: Mount Misery, 3 Poles, Redbank, and Mount Misery via Redbank",
+      "caption": "Mudgee Trail Running map: the 3 Poles walk is D–E–D"
     },
     {
       "kicker": "About 0.9 km",
-      "heading": "The Three Poles",
-      "text": "[X: what you see at the top of Colliers Hill, and the view over Mudgee.]",
+      "heading": "The three poles",
+      "text": "Three power poles stand on top of Colliers Hill. Stop here for the view over South Mudgee before heading back down.",
       "highlight": true,
       "image_tall": false
     },
     {
       "kicker": "Finish · about 1.8 km",
       "heading": "Back down to the start",
-      "text": "Head back down the hill on a different line to the start. [X]",
+      "text": "Come back down the hill on a different track to the parking area.",
       "highlight": false,
       "image_tall": false
     },
     {
-      "kicker": "Optional · 1.5 km each way",
-      "heading": "Link to Redbank Dam",
-      "text": "From the start, a track runs south around the west side of Colliers Hill and down to Redbank Dam on Old Reservoir Road. [X]",
+      "kicker": "Optional",
+      "heading": "More tracks to explore",
+      "text": "From the bottom of the hill you can follow tracks all the way to Redbank Dam (about 1.5 km each way), and join the [Redbank Dam & Waterworks Gully](/redbank-dam) walk. Faint tracks also let you walk right around Colliers Hill, head north-west through the rifle range to the start of the [Mount Misery](/mount-misery) walk, or take a shortcut straight up to the Mount Misery fire trail. Some of these are faint or very steep.",
       "highlight": false,
       "image_tall": false
     }
   ],
   "map": {
     "image": "/media/three-poles/route-map.jpg",
-    "alt": "Topographic map showing the Three Poles loop from the end of Henry Bayly Drive up Colliers Hill and back, and the link track around the west side of the hill to Redbank Dam",
+    "alt": "Topographic map showing the Three Poles loop from Henry Bayly Drive up Colliers Hill and back, and the link track around the west side of the hill to Redbank Dam",
     "caption": "Approximate routes: the Three Poles loop in orange, the Redbank Dam link in green. Base map: Mudgee 8832-4N and Broombee 8832-4S topographic maps.",
     "gpx": "/media/three-poles/three-poles.gpx",
     "pdf": "/media/three-poles/mudgee-broombee-route.pdf",
     "pdf_blank": "/media/three-poles/mudgee-broombee-blank.pdf",
-    "track_buttons": true
+    "track_buttons": true,
+    "hide_gpx_download": true
   },
   "band": {
     "image": "",
@@ -114,12 +119,17 @@
     {
       "icon": "compass",
       "heading": "Navigation",
-      "text": "There are several tracks on Colliers Hill. Use the map above or the GPX on your phone."
+      "text": "There are lots of tracks on Colliers Hill, and some are faint. Use the map above or the Mudgee Trail Running map, and if you lose the track, head downhill towards town."
+    },
+    {
+      "icon": "warning",
+      "heading": "Steep tracks",
+      "text": "Some of the other tracks on the hill are very steep and loose. Take care, especially coming down."
     },
     {
       "icon": "water",
       "heading": "Water",
-      "text": "Carry the water you'll need, especially on a hot day."
+      "text": "Carry the water you'll need, for you and the dog, especially on a hot day."
     },
     {
       "icon": "hand",
