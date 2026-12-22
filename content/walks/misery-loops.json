@@ -1,0 +1,197 @@
+{
+  "title": "Misery Loops",
+  "slug": "misery-loops",
+  "published": true,
+  "order": 9,
+  "area": "Western edge of Mudgee",
+  "lede": "Three ways to climb Mount Misery and come down a different side, linking the Common, Rifle Range Road and Redbank Dam.",
+  "description": "Three walks over Mount Misery on the western edge of Mudgee, 8.5–9.6 km each, going up one side and down another between the Common, Rifle Range Road and Redbank Dam.",
+  "hero_image": "/media/misery-loops/running-down-to-mudgee.jpg",
+  "hero_alt": "A group of runners and their dogs heading down a dirt fire trail past a communication tower, with Mudgee spread out below at sunrise",
+  "card": {
+    "area_tag": "Mudgee",
+    "image": "/media/misery-loops/view-from-mount-misery.jpg",
+    "image_alt": "Four walkers standing in tall grass on Mount Misery, looking out over the town of Mudgee and the farmland beyond",
+    "blurb": "Go up Mount Misery one way and down another. Three routes link the Common, Rifle Range Road and Redbank Dam.",
+    "tags": [
+      "Three routes",
+      "8.5–9.6 km",
+      "Views of Mudgee"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Region",
+      "value": "Western edge of Mudgee"
+    },
+    {
+      "label": "Distance",
+      "value": "Three routes, 8.5–9.6 km one way"
+    },
+    {
+      "label": "Time",
+      "value": "[X] hrs"
+    },
+    {
+      "label": "Grade",
+      "value": "Grade 2 · Moderate"
+    },
+    {
+      "label": "Walk type",
+      "value": "Fire trail and single track; One way, or a loop on the link tracks"
+    },
+    {
+      "label": "Highlights",
+      "value": "Views over Mudgee, the metal dinosaur, Waterworks Gully, Redbank Dam"
+    },
+    {
+      "label": "Map",
+      "value": "Mudgee 8832-4N and Broombee 8832-4S 1:25,000"
+    }
+  ],
+  "intro": "There are three good ways up Mount Misery, so there's no need to come down the way you went up. These three walks join up the climbs from [the Common](/the-common/) and [Rifle Range Road](/mount-misery/) with the long descent through Avisford Nature Reserve to [Redbank Dam](/redbank-dam/). Leave a car at the other end, or use the tracks around Colliers Hill to walk back towards where you started.",
+  "getting_there": {
+    "intro": "Each route starts and finishes in a different spot on the edge of town. Leave a second car at the finish, or walk back on the link tracks described below.",
+    "options": [
+      {
+        "tag": "The Common",
+        "heading": "Common Road",
+        "text": "Head west out of town to Bellevue Road, then turn onto Common Road. Park by the entry gate, about 250 m along at the end of the bitumen."
+      },
+      {
+        "tag": "Rifle Range Road",
+        "heading": "The second gate",
+        "text": "Head out along Rifle Range Road. Go past the first gate on the south side, which is the rifle range, and park outside the second, which has a \"Shut the Gate, Mate\" sign."
+      },
+      {
+        "tag": "Redbank Dam",
+        "heading": "Old Reservoir Road",
+        "text": "Take Old Reservoir Road and park at the Avisford Nature Reserve entrance at Redbank Dam."
+      }
+    ],
+    "note": "The way up from Rifle Range Road crosses private property, so stay on the fire trail and leave the gate as you found it."
+  },
+  "walk_intro": "All three routes meet at the communication towers on Mount Misery. Use the buttons on the map to show or hide each one. **Rifle Range to Redbank** (9.6 km) goes up the fire trail and down through Waterworks Gully. **Common to Redbank** (9.3 km) goes up the mountain bike tracks and down the same gully. **Common to Rifle Range** (8.5 km) goes up from the Common and down the fire trail. You can walk any of them in the other direction too.",
+  "stops": [
+    {
+      "kicker": "Way up · 4.1 km",
+      "heading": "From the Common",
+      "text": "From the gate on Common Road, climb about 425 m, mostly on mountain bike single track, including one called Ant Hill. Watch out for the wooden jumps and for riders coming down. The track passes the true summit of Mount Misery before it reaches the communication towers.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/misery-loops/single-track-in-the-rain.jpg",
+      "image_alt": "A narrow dirt track winding uphill through green grass and slender gum trees in light rain",
+      "caption": "Single track at the Common"
+    },
+    {
+      "kicker": "Way up or down · 4.4 km",
+      "heading": "From Rifle Range Road",
+      "text": "The fire trail climbs past the Telstra Towers and the radio mast, then follows the Mount Misery Trail west to the top. It's easy to follow, with a few steep sections, and the views open up across the valley as you gain height. It's also the way down if you've come up from the Common.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/misery-loops/view-from-the-misery-climb.jpg",
+      "image_alt": "A walker in a red shirt looking through the eucalypts to a valley of farmland and hills lit orange by the low sun",
+      "caption": "Looking across the valley on the climb up Mount Misery"
+    },
+    {
+      "kicker": "Highlight · where the routes meet",
+      "heading": "Mount Misery",
+      "text": "The communication towers are the meeting point for all three routes and the best place to stop. Mudgee is spread out below, with farmland running away to the ranges on the horizon.",
+      "highlight": true,
+      "image_tall": false,
+      "image": "/media/misery-loops/pointing-out-mudgee-from-mount-misery.jpg",
+      "image_alt": "Two walkers seen from behind on Mount Misery, pointing out over the bush and the town of Mudgee spread across the valley below",
+      "caption": "Pointing out Mudgee from Mount Misery"
+    },
+    {
+      "kicker": "Heading south · about 550 m past the towers",
+      "heading": "The dinosaur",
+      "text": "Bound for Redbank, head back down from the towers and take the fire trail south-west. You'll pass a metal dinosaur beside the track. If you're heading for Rifle Range Road instead, it's a quick 200 m detour from the intersection.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/misery-loops/metal-dinosaur.jpg",
+      "image_alt": "A rusty metal sculpture of a spiky-backed dinosaur sprawled among rocks beside a dirt fire trail in open eucalypt forest",
+      "caption": "The dinosaur beside the fire trail"
+    },
+    {
+      "kicker": "Heading south · about 1.1 km past the towers",
+      "heading": "Leave the fire trail",
+      "text": "This is the turn to get right. The fire trail carries on west into private property. To avoid it, leave the fire trail here and follow the smaller track south, marked on the map as \"Turn-off\". After about 400 m it meets the Waterworks Gully Trail.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/misery-loops/turnaround.jpg",
+      "image_alt": "Three runners on a fire trail through open eucalypt forest, laughing and pointing back the way they came",
+      "caption": "At the top of the Waterworks Gully Trail"
+    },
+    {
+      "kicker": "Highlight · about 5.2 km past the towers",
+      "heading": "Waterworks Gully & Redbank Dam",
+      "text": "The Waterworks Gully Trail drops into the gully and follows it east through Avisford Nature Reserve, crossing the creek many times. It comes out past the old Redbank Dam, which no longer holds water, to the gate and car park on Old Reservoir Road.",
+      "highlight": true,
+      "image_tall": false,
+      "image": "/media/misery-loops/old-redbank-dam.jpg",
+      "image_alt": "The concrete wall of the old Redbank Dam across a grassy valley floor, below a steep, forested hillside",
+      "caption": "The old Redbank Dam at the bottom of Waterworks Gully"
+    },
+    {
+      "kicker": "Optional · closing the loop",
+      "heading": "Back past the Three Poles",
+      "text": "From Redbank Dam, tracks lead north to Henry Bayly Drive and get you closer to your starting point. You can go over Colliers Hill past the [Three Poles](/three-poles/), or take the quicker track beside it, around the west side of the hill (about 1.5 km).\n\nFrom there, you can even cut north through the rifle range itself to Rifle Range Road, and end up at the start of the climb from there. Only go this way when the range isn't in use. These link tracks aren't on the route map above, but they're on the [Mudgee Trail Running map](/media/three-poles/mudgee-trail-running-map.pdf) (PDF).",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/misery-loops/three-poles.jpg",
+      "image_alt": "A black long-haired dog sitting on gravel in front of three tall timber power poles on top of Colliers Hill, with South Mudgee and the hills beyond",
+      "caption": "The three poles on top of Colliers Hill"
+    }
+  ],
+  "map": {
+    "image": "/media/misery-loops/route-map.jpg",
+    "alt": "Topographic map showing three routes that meet at the communication towers on Mount Misery: one from Common Road in the north, one from Rifle Range Road in the north-east, and one south past the dinosaur and east down Waterworks Gully to Redbank Dam",
+    "caption": "Approximate routes. They share tracks, so hide one to see the one underneath. Base map: Mudgee 8832-4N and Broombee 8832-4S topographic maps.",
+    "gpx": "/media/misery-loops/misery-loops.gpx",
+    "pdf": "/media/misery-loops/mudgee-broombee-route.pdf",
+    "pdf_blank": "/media/misery-loops/mudgee-broombee-blank.pdf",
+    "track_buttons": true
+  },
+  "band": {
+    "image": "/media/misery-loops/dawn-over-mudgee.jpg",
+    "quote": "One hill, three ways over it."
+  },
+  "tips": [
+    {
+      "icon": "compass",
+      "heading": "Navigation",
+      "text": "The fire trails are easy to follow, but there are loads of tracks at the Common, and the turn off the fire trail south of Mount Misery is easy to miss. Carry a map or the GPX on your phone."
+    },
+    {
+      "icon": "gate",
+      "heading": "Private land",
+      "text": "The climb from Rifle Range Road crosses private property, so stay on the fire trail. South of Mount Misery, take the track off the fire trail to keep off private land."
+    },
+    {
+      "icon": "warning",
+      "heading": "Rifle range",
+      "text": "The shortcut to Rifle Range Road goes through the rifle range itself. Stay out if there's shooting, a red flag or a closed gate, and go around by road instead."
+    },
+    {
+      "icon": "warning",
+      "heading": "Mountain bikes",
+      "text": "The tracks at the Common are built for riding. Keep an ear out for riders, especially coming downhill, and step off the track to let them pass."
+    },
+    {
+      "icon": "water",
+      "heading": "Water",
+      "text": "Carry all the water you'll need. Avoid Waterworks Gully after heavy rain, because the track crosses the creek many times and the creek rises."
+    },
+    {
+      "icon": "hand",
+      "heading": "Respect the Country",
+      "text": "This is Wiradjuri Country. Look, but don't touch. Leave no trace."
+    },
+    {
+      "icon": "phone",
+      "heading": "Tell someone",
+      "text": "Leave your plans with someone. There's good phone coverage on Mount Misery."
+    }
+  ]
+}
