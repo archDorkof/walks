@@ -58,7 +58,6 @@
     max-width:14ch;
     text-shadow:0 4px 30px rgba(0,0,0,.35);
   }
-  .hero h1 em{font-weight:400;color:#ffcf9f}
   .hero p.lede{
     margin-top:1.4rem;max-width:56ch;font-size:clamp(1.05rem,1.6vw,1.25rem);
     color:rgba(255,255,255,.9);

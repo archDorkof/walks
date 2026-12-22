@@ -135,7 +135,7 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 
 ### Typography
 
-- **Headings:** *Fraunces* (serif), weight 800. Use italic 400 for the emphasised word in the title (`<em>`).
+- **Headings:** *Fraunces* (serif), weight 800. Titles are one weight and one colour: no italic or coloured words, and a plain "&".
 - **Body:** *Inter*, 17 px, line-height 1.7.
 - **Labels and kickers:** Inter 600, 0.72–0.78 rem, uppercase, letter-spacing 0.14–0.22 em.
 - Load both from Google Fonts. The `<link>` tag is in the reference page.

@@ -27,9 +27,6 @@ const inline = (s = '') =>
 const paras = (s = '') =>
   String(s).trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${inline(p.trim())}</p>`).join('\n        ');
 
-// "A & B" -> "A <em>&amp;</em> B" for display titles
-const fancyTitle = (s = '') => esc(s).replace(/ &amp; /g, ' <em>&amp;</em> ');
-
 const ICONS = {
   compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9"/>',
   warning: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/>',
@@ -334,7 +331,7 @@ ${w.map && w.map.gpx ? LEAFLET_CSS : ''}
   <img src="${esc(w.hero_image)}" alt="${esc(w.hero_alt)}" fetchpriority="high">
   <div class="hero-inner">
     <span class="eyebrow">${esc(w.area)}</span>
-    <h1>${fancyTitle(w.title)}</h1>
+    <h1>${esc(w.title)}</h1>
     <p class="lede">${inline(w.lede)}</p>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -484,7 +481,7 @@ ${FONTS}
   <img src="${esc(site.hero_image)}" alt="${esc(site.hero_alt)}" fetchpriority="high">
   <div class="hero-inner">
     <span class="eyebrow">${esc(site.eyebrow)}</span>
-    <h1>${esc(site.title_main)}<em>${esc(site.title_em)}</em></h1>
+    <h1>${esc(site.title)}</h1>
     <p>${inline(site.lede)}</p>
   </div>
 </header>
@@ -577,7 +574,7 @@ ${FONTS}
   ${lp.hero_image ? `<img src="${esc(lp.hero_image)}" alt="${esc(lp.hero_alt)}" fetchpriority="high">` : ''}
   <div class="hero-inner">
     <span class="eyebrow">${esc(lp.eyebrow)}</span>
-    <h1>${fancyTitle(lp.title)}</h1>
+    <h1>${esc(lp.title)}</h1>
     ${lp.lede ? `<p>${inline(lp.lede)}</p>` : ''}
   </div>
 </header>

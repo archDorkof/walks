@@ -259,11 +259,8 @@ content:
       - name: eyebrow
         label: Small label above title
         type: string
-      - name: title_main
-        label: Title (plain part)
-        type: string
-      - name: title_em
-        label: Title (italic part)
+      - name: title
+        label: Title
         type: string
       - name: lede
         label: Introduction
