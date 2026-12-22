@@ -129,7 +129,8 @@ Show it as `Grade 3 · Hard`.
 | `--ink` | `#2a211b` | Headings, body text |
 | `--ink-soft` | `#5b4c40` | Secondary text |
 | `--eucalypt` | `#5f7a5b` | Conditions/info notes only |
-| Card background | `#fffaf2` | Cards, facts panel, tips |
+| `--rule` | `#d3bf9d` | Lines above facts, cards and tips |
+| Panel background | `#fffaf2` | Planning map panel, map labels |
 
 The palette is sandstone and eucalypt. Don't add bright blues, greens or purples. Photos provide the extra colour.
 
@@ -145,18 +146,18 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 | Component | Class | Notes |
 |---|---|---|
 | Hero | `.hero` | Full-viewport photo, dark gradient at the bottom, slow zoom-in |
-| Facts panel | `.facts` | Overlaps the hero by 56 px, white card with shadow |
+| Facts panel | `.facts` | Grid below the hero, a 2 px line above each fact |
 | Section head | `.section-head` | An h2 and an optional short intro. No section numbers |
-| Access card | `.card` + `.tag` | Rust gradient bar on the left edge |
+| Access card | `.card` + `.tag` | A line above, small ochre label, no box |
 | Info note | `.note` | Eucalypt tint, for conditions and alerts |
 | Timeline | `.timeline` / `.stop` / `.dot` | Dashed ochre line, numbered circles |
-| Stat pill | `.stat-pill` | Rounded tag with a bold Overpass value |
-| Photo | `figure[data-full]` | Rounded corners, caption gradient, click to enlarge |
+| Stat pill | `.stat-pill` | Plain text with a bold Overpass value |
+| Photo | `figure[data-full]` | Caption below the photo, click to enlarge |
 | Photo band | `.band` | Full-width photo with a quote |
-| Tip | `.tip` + `.icon` | Gradient icon square, 24 px stroke icon |
-| Walk card (home page) | `.walk` | 4:3 photo, area tag, tags row, "Read the walk →" |
+| Tip | `.tip` + `.icon` | A line above, 26 px rust line icon at the left, no box |
+| Walk card (home page) | `.walk` | 4:3 photo with the area label in its corner, tags separated by dots, "Read the walk →". No box or hover lift |
 
-Shared details: corner radius `18px` (`--radius`), shadow `0 20px 50px -20px rgba(60,30,10,.45)`, content width `min(1150px, 92vw)`.
+Shared details: flat and square like a printed track guide: corner radius `3px` (`--radius`), lines instead of boxes, no shadows, gradients or pills. Content width `min(1150px, 92vw)`.
 
 ### Motion
 

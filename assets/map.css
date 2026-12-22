@@ -13,7 +13,7 @@
   /* ---------- panel ---------- */
   .panel{
     position:fixed;z-index:1000;top:12px;left:12px;width:310px;max-height:calc(100% - 64px);
-    display:flex;flex-direction:column;background:#fffaf2;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--sand-2);
+    display:flex;flex-direction:column;background:#fffaf2;border-radius:3px;box-shadow:var(--shadow);border:1px solid var(--sand-2);
   }
   .panel-head{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem .8rem 1.1rem;border-bottom:1px solid var(--sand-2)}
   .panel-head .titles{flex:1;min-width:0}
@@ -28,7 +28,7 @@
   .panel-body p + p{margin-top:.4rem}
 
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.42rem .9rem;border-radius:99px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.42rem .9rem;border-radius:3px;cursor:pointer;
     font:600 .82rem Inter,sans-serif;text-decoration:none;background:transparent;color:var(--ochre-deep);border:1.5px solid var(--ochre);
   }
   .btn:hover:not(:disabled){background:var(--ochre);color:#fff}
@@ -44,7 +44,7 @@
   #plan-dist{font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto;color:var(--plan)}
 
   .list{list-style:none}
-  .list li{display:flex;align-items:center;gap:.3rem;border-radius:8px}
+  .list li{display:flex;align-items:center;gap:.3rem;border-radius:3px}
   .list li:hover{background:var(--sand)}
   .list label{flex:1;display:flex;align-items:center;gap:.55rem;padding:.32rem .35rem;cursor:pointer;min-width:0}
   .list li > .swatch{margin-left:.35rem}
@@ -52,7 +52,7 @@
   .list li.missing .name{opacity:.45}
   .list input{accent-color:var(--ochre);width:16px;height:16px;flex:none}
   .swatch{width:20px;height:5px;border-radius:3px;background:var(--c,var(--ochre));flex:none;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(0,0,0,.12)}
-  .list .zoom{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;font-size:1.2rem}
+  .list .zoom{flex:none;width:30px;height:30px;border:0;border-radius:3px;background:transparent;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;font-size:1.2rem}
   .list .zoom:hover{background:var(--sand-2);color:var(--ink)}
   .zoom svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
   .all{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;color:var(--ink-soft);cursor:pointer}
@@ -65,7 +65,7 @@
 
   /* ---------- readout and map controls ---------- */
   .readout{
-    position:fixed;z-index:1000;left:12px;bottom:12px;max-width:calc(100% - 140px);padding:.35rem .75rem;border-radius:99px;
+    position:fixed;z-index:1000;left:12px;bottom:12px;max-width:calc(100% - 140px);padding:.35rem .75rem;border-radius:3px;
     background:rgba(255,250,242,.94);box-shadow:var(--shadow);font-size:.78rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)
   }
   .locate-btn{width:34px;height:34px;background:#fff;cursor:pointer;display:grid;place-items:center;border:2px solid rgba(0,0,0,.2) !important}
@@ -84,7 +84,7 @@
   .leaflet-tooltip.map-label{background:#fffaf2;border:0;box-shadow:0 2px 6px rgba(60,30,10,.3);color:var(--rust);font:600 .78rem Inter,sans-serif;padding:2px 7px}
   .leaflet-tooltip.map-label::before{display:none}
   .leaflet-tooltip.plan-label{color:var(--plan)}
-  .walk-pop .leaflet-popup-content-wrapper{border-radius:12px;background:#fffaf2}
+  .walk-pop .leaflet-popup-content-wrapper{border-radius:3px;background:#fffaf2}
   .walk-pop .leaflet-popup-tip{background:#fffaf2}
   .walk-pop .leaflet-popup-content{margin:.75rem 1rem;font:400 .85rem/1.4 Inter,sans-serif;display:flex;flex-direction:column;gap:.15rem;min-width:150px}
   .walk-pop strong{font:700 1.05rem/1.2 Overpass,system-ui,sans-serif;color:var(--ink)}
