@@ -177,8 +177,11 @@ function mapPanel(m) {
   // With track_buttons, each named track in the GPX gets its own show/hide button
   // instead of the single Hide route button.
   const tracks = m.gpx && m.track_buttons ? gpxTracks(m.gpx) : [];
+  // With one_track too, the buttons show one track at a time, starting with the first
+  // (for routes that share the same tracks, where one would cover another).
+  const one = tracks.length > 1 && m.one_track;
   const routeBtns = tracks.length > 1
-    ? tracks.map((t, i) => `<button type="button" class="gpx route-btn track-btn" data-track="${i}" aria-pressed="true"${t.colour ? ` style="--track:#${t.colour}"` : ''}>${esc(t.name || `Track ${i + 1}`)}</button>`).join('\n        ')
+    ? tracks.map((t, i) => `<button type="button" class="gpx route-btn track-btn" data-track="${i}" aria-pressed="${!one || i === 0}"${t.colour ? ` style="--track:#${t.colour}"` : ''}>${esc(t.name || `Track ${i + 1}`)}</button>`).join('\n        ')
     : '<button type="button" class="gpx route-btn" aria-pressed="true">Hide route</button>';
   // One PDF button. With a route toggle, it follows the toggle: the route PDF while the
   // route is shown, the blank PDF while it's hidden.
@@ -187,7 +190,7 @@ function mapPanel(m) {
           data-route="${esc(m.pdf || m.pdf_blank)}" data-blank="${esc(m.pdf_blank || m.pdf)}">Download PDF map</a>` : '';
   if (m.gpx) return `<aside class="map-panel reveal">
       <div class="topo-wrap">
-        <div class="topo" data-gpx="${esc(m.gpx)}" role="region" aria-label="${esc(m.alt || 'Interactive topographic map of the route')}"></div>
+        <div class="topo" data-gpx="${esc(m.gpx)}"${one ? ' data-one-track' : ''} role="region" aria-label="${esc(m.alt || 'Interactive topographic map of the route')}"></div>
         ${m.caption ? `<p class="map-caption">${esc(m.caption)}</p>` : ''}
       </div>
       <div class="downloads">
@@ -251,7 +254,19 @@ const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el =
     };
     if (trackBtns.length) {
       // A button per track: each shows or hides its own track. The markers stay.
-      tracks.forEach(t => t.addTo(map)); marks.addTo(map);
+      // With data-one-track, a button shows its own track and hides the others.
+      const one = 'oneTrack' in el.dataset;
+      tracks.forEach((t, i) => { if (!one || i === 0) t.addTo(map); }); marks.addTo(map);
+      if (one) {
+        trackBtns.forEach(b => b.addEventListener('click', () => {
+          trackBtns.forEach(x => {
+            const on = x === b, t = tracks[+x.dataset.track];
+            if (t) on ? t.addTo(map) : t.remove();
+            x.setAttribute('aria-pressed', on);
+          });
+        }));
+        return;
+      }
       trackBtns.forEach(b => b.addEventListener('click', () => {
         const show = b.getAttribute('aria-pressed') !== 'true', t = tracks[+b.dataset.track];
         if (t) show ? t.addTo(map) : t.remove();
