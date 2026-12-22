@@ -48,11 +48,10 @@
     width:min(1150px,92vw);margin:0 auto;padding:0 0 9vh;
   }
   .eyebrow{
-    display:inline-flex;align-items:center;gap:.6em;
-    font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-    color:#ffd8b5;margin-bottom:1.2rem;
+    display:inline-block;
+    font-size:1rem;font-weight:600;
+    color:#ffd8b5;margin-bottom:.8rem;
   }
-  .eyebrow::before{content:"";width:36px;height:2px;background:var(--ochre)}
   .hero h1{
     font-size:clamp(2.8rem,8vw,6.4rem);font-weight:800;
     max-width:14ch;
@@ -89,16 +88,13 @@
   }
   .fact{padding:1.4rem 1.6rem;border-right:1px solid var(--sand-2)}
   .fact:last-child{border-right:0}
-  .fact .label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre-deep);font-weight:600}
+  .fact .label{font-size:.82rem;color:var(--ochre-deep);font-weight:600}
   .fact .value{font-family:Overpass,system-ui,sans-serif;font-size:1.2rem;font-weight:600;margin-top:.25rem;line-height:1.3}
 
   /* ---------- LAYOUT ---------- */
   section{width:min(1150px,92vw);margin:0 auto;padding:6rem 0 0}
   .section-head{max-width:720px;margin-bottom:2.5rem}
-  .section-head .num{
-    font-family:Overpass,system-ui,sans-serif;color:var(--ochre);font-size:1.1rem;
-  }
-  .section-head h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;margin-top:.3rem}
+  .section-head h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800}
   .section-head p{color:var(--ink-soft);margin-top:1rem;font-size:1.08rem}
   .intro{
     font-family:Overpass,system-ui,sans-serif;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.5;
@@ -119,7 +115,7 @@
   }
   .card h3{font-size:1.45rem;margin-bottom:.6rem}
   .card .tag{
-    display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-block;font-size:.82rem;
     background:var(--sand-2);color:var(--rust);padding:.25rem .7rem;border-radius:99px;margin-bottom:.9rem;font-weight:600;
   }
   .card p+p{margin-top:.8rem}
@@ -152,7 +148,7 @@
   }
   .stop.highlight .dot{background:var(--rust)}
   .stop h3{font-size:1.6rem;margin-bottom:.5rem}
-  .stop .kicker{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre-deep);font-weight:600;display:block;margin-bottom:.2rem}
+  .stop .kicker{font-size:.82rem;color:var(--ochre-deep);font-weight:600;display:block;margin-bottom:.2rem}
   .stop p{color:var(--ink-soft)}
   p a{color:var(--ochre-deep);text-decoration-color:var(--ochre);text-underline-offset:.15em}
   p a:hover{color:var(--rust)}

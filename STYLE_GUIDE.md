@@ -58,10 +58,10 @@ Every walk page follows this order. Keep the section names unchanged.
 1. **Hero:** full-screen photo, eyebrow (park or area), title and a one-sentence lede.
 2. **Quick facts card:** see section 5.
 3. **Intro paragraph:** two to three sentences on what makes the walk worth doing.
-4. **01 Getting there:** one card per access option (for example "From Mudgee", "From the south"), plus a conditions note.
-5. **02 The walk:** a numbered timeline of stops, with the route map beside it.
+4. **Getting there:** one card per access option (for example "From Mudgee", "From the south"), plus a conditions note.
+5. **The walk:** a numbered timeline of stops, with the route map beside it.
 6. **Photo band (optional):** one full-width photo with a single line of text over it.
-7. **03 Before you go:** safety and respect tips.
+7. **Before you go:** safety and respect tips.
 8. **Footer:** a back link to all walks and a link to NPWS alerts.
 
 ### Titles
@@ -123,8 +123,8 @@ Show it as `Grade 3 · Hard`.
 |---|---|---|
 | `--sand` | `#f4ead9` | Page background |
 | `--sand-2` | `#eadbc1` | Borders, tag backgrounds |
-| `--ochre` | `#c4672d` | Accent: numbers, dots, eyebrow lines, links |
-| `--ochre-deep` | `#9a4a1c` | Small uppercase labels |
+| `--ochre` | `#c4672d` | Accent: dots, dashed lines, links |
+| `--ochre-deep` | `#9a4a1c` | Small labels |
 | `--rust` | `#7a3416` | Highlight stops, gradients, emphasis |
 | `--ink` | `#2a211b` | Headings, body text |
 | `--ink-soft` | `#5b4c40` | Secondary text |
@@ -137,7 +137,7 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 
 - **Headings:** *Overpass* (sans serif, based on highway sign lettering), weight 800, never italic. Titles are one weight and one colour: no italic or coloured words, and a plain "&".
 - **Body:** *Inter*, 17 px, line-height 1.7.
-- **Labels and kickers:** Inter 600, 0.72–0.78 rem, uppercase, letter-spacing 0.14–0.22 em.
+- **Labels and kickers:** Inter 600, 0.82 rem (1 rem above the page title), sentence case, normal letter spacing. No spaced-out capitals.
 - Load both from Google Fonts. The `<link>` tag is in the reference page.
 
 ### Components
@@ -146,7 +146,7 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 |---|---|---|
 | Hero | `.hero` | Full-viewport photo, dark gradient at the bottom, slow zoom-in |
 | Facts panel | `.facts` | Overlaps the hero by 56 px, white card with shadow |
-| Section head | `.section-head` | Ochre number (01, 02…) above an h2 |
+| Section head | `.section-head` | An h2 and an optional short intro. No section numbers |
 | Access card | `.card` + `.tag` | Rust gradient bar on the left edge |
 | Info note | `.note` | Eucalypt tint, for conditions and alerts |
 | Timeline | `.timeline` / `.stop` / `.dot` | Dashed ochre line, numbered circles |

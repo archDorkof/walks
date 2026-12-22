@@ -88,7 +88,7 @@
   .walk-pop .leaflet-popup-tip{background:#fffaf2}
   .walk-pop .leaflet-popup-content{margin:.75rem 1rem;font:400 .85rem/1.4 Inter,sans-serif;display:flex;flex-direction:column;gap:.15rem;min-width:150px}
   .walk-pop strong{font:700 1.05rem/1.2 Overpass,system-ui,sans-serif;color:var(--ink)}
-  .walk-pop .area{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-deep)}
+  .walk-pop .area{font-size:.82rem;font-weight:600;color:var(--ochre-deep)}
   .walk-pop span{color:var(--ink-soft)}
   .walk-pop a{margin-top:.3rem;font-weight:600;color:var(--ochre-deep);text-decoration:none}
   .walk-pop a:hover{text-decoration:underline}
