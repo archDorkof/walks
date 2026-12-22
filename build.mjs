@@ -347,7 +347,6 @@ ${w.intro ? `<section>
 
 <section id="getting-there">
   <div class="section-head reveal">
-    <span class="num">01</span>
     <h2>Getting there</h2>
     ${gt.intro ? `<p>${inline(gt.intro)}</p>` : ''}
   </div>
@@ -363,7 +362,6 @@ ${w.intro ? `<section>
 
 <section id="the-walk">
   <div class="section-head reveal">
-    <span class="num">02</span>
     <h2>The walk</h2>
     ${w.walk_intro ? `<p>${inline(w.walk_intro)}</p>` : ''}
   </div>
@@ -383,7 +381,6 @@ ${w.band && w.band.image ? `<div class="band reveal">
 
 <section id="before-you-go">
   <div class="section-head reveal">
-    <span class="num">03</span>
     <h2>Before you go</h2>
   </div>
   <div class="tips">
