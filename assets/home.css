@@ -5,7 +5,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  h1,h2,h3{font-family:Overpass,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em}
   a{color:inherit}
 
   .hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
