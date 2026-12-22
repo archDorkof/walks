@@ -192,6 +192,10 @@ content:
             label: A button for each track
             type: boolean
             description: "Show a show/hide button for each named track in the GPX, instead of Hide route"
+          - name: one_track
+            label: One track at a time
+            type: boolean
+            description: "With a button for each track, show only the chosen track. Use it when the routes share the same tracks"
           - name: hide_gpx_download
             label: Hide the Download GPX button
             type: boolean

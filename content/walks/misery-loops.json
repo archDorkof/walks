@@ -71,7 +71,7 @@
     ],
     "note": "The way up from Rifle Range Road crosses private property, so stay on the fire trail and leave the gate as you found it."
   },
-  "walk_intro": "All three routes meet at the communication towers on Mount Misery. Use the buttons on the map to show or hide each one. **Rifle Range to Redbank** (9.6 km) goes up the fire trail and down through Waterworks Gully. **Common to Redbank** (9.3 km) goes up the mountain bike tracks and down the same gully. **Common to Rifle Range** (8.5 km) goes up from the Common and down the fire trail. You can walk any of them in the other direction too.",
+  "walk_intro": "All three routes meet at the communication towers on Mount Misery. Use the buttons on the map to switch between them. **Rifle Range to Redbank** (9.6 km) goes up the fire trail and down through Waterworks Gully. **Common to Redbank** (9.3 km) goes up the mountain bike tracks and down the same gully. **Common to Rifle Range** (8.5 km) goes up from the Common and down the fire trail. You can walk any of them in the other direction too.",
   "stops": [
     {
       "kicker": "Way up · 4.1 km",
@@ -147,11 +147,12 @@
   "map": {
     "image": "/media/misery-loops/route-map.jpg",
     "alt": "Topographic map showing three routes that meet at the communication towers on Mount Misery: one from Common Road in the north, one from Rifle Range Road in the north-east, and one south past the dinosaur and east down Waterworks Gully to Redbank Dam",
-    "caption": "Approximate routes. They share tracks, so hide one to see the one underneath. Base map: Mudgee 8832-4N and Broombee 8832-4S topographic maps.",
+    "caption": "Approximate routes, shown one at a time. Base map: Mudgee 8832-4N and Broombee 8832-4S topographic maps.",
     "gpx": "/media/misery-loops/misery-loops.gpx",
     "pdf": "/media/misery-loops/mudgee-broombee-route.pdf",
     "pdf_blank": "/media/misery-loops/mudgee-broombee-blank.pdf",
-    "track_buttons": true
+    "track_buttons": true,
+    "one_track": true
   },
   "band": {
     "image": "/media/misery-loops/dawn-over-mudgee.jpg",
