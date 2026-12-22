@@ -30,7 +30,11 @@
     },
     {
       "label": "Time",
-      "value": "[X] hrs"
+      "value": "2–3 hrs each"
+    },
+    {
+      "label": "Climb",
+      "value": "458–486 m total ascent"
     },
     {
       "label": "Grade",
@@ -61,7 +65,7 @@
       {
         "tag": "Rifle Range Road",
         "heading": "The second gate",
-        "text": "Head out along Rifle Range Road. Go past the first gate on the south side, which is the rifle range, and park outside the second, which has a \"Shut the Gate, Mate\" sign."
+        "text": "Head out along Rifle Range Road. Go past the first gate on the south side, which is the old rifle range, and park outside the second, which has a \"Shut the Gate, Mate\" sign."
       },
       {
         "tag": "Redbank Dam",
@@ -71,7 +75,7 @@
     ],
     "note": "The way up from Rifle Range Road crosses private property, so stay on the fire trail and leave the gate as you found it."
   },
-  "walk_intro": "All three routes meet at the communication towers on Mount Misery. Use the buttons on the map to switch between them. **Rifle Range to Redbank** (9.6 km) goes up the fire trail and down through Waterworks Gully. **Common to Redbank** (9.3 km) goes up the mountain bike tracks and down the same gully. **Common to Rifle Range** (8.5 km) goes up from the Common and down the fire trail. You can walk any of them in the other direction too.",
+  "walk_intro": "All three routes meet at the communication towers on Mount Misery. Use the buttons on the map to switch between them. **Rifle Range to Redbank** (9.6 km, 458 m climb) goes up the fire trail and down through Waterworks Gully. **Common to Redbank** (9.3 km, 486 m climb) goes up the mountain bike tracks and down the same gully. **Common to Rifle Range** (8.5 km, 478 m climb) goes up from the Common and down the fire trail. You can walk any of them in the other direction too.",
   "stops": [
     {
       "kicker": "Way up · 4.1 km",
@@ -106,7 +110,7 @@
     {
       "kicker": "Heading south · about 550 m past the towers",
       "heading": "The dinosaur",
-      "text": "Bound for Redbank, head back down from the towers and take the fire trail south-west. You'll pass a metal dinosaur beside the track. If you're heading for Rifle Range Road instead, it's a quick 200 m detour from the intersection.",
+      "text": "Bound for Redbank, head back down from the towers and take the fire trail south-west. Look for the metal dinosaur beside the track, because the turn-off for Redbank is near it. If you're heading for Rifle Range Road instead, it's a quick 200 m detour from the intersection.",
       "highlight": false,
       "image_tall": false,
       "image": "/media/misery-loops/metal-dinosaur.jpg",
@@ -114,9 +118,9 @@
       "caption": "The dinosaur beside the fire trail"
     },
     {
-      "kicker": "Heading south · about 1.1 km past the towers",
+      "kicker": "Heading south · near the dinosaur",
       "heading": "Leave the fire trail",
-      "text": "This is the turn to get right. The fire trail carries on west into private property. To avoid it, leave the fire trail here and follow the smaller track south, marked on the map as \"Turn-off\". After about 400 m it meets the Waterworks Gully Trail.",
+      "text": "This is the turn to get right. The fire trail carries on into private property. To avoid it, leave the fire trail near the dinosaur and follow the smaller track south. After a bit under a kilometre it meets the Waterworks Gully Trail.",
       "highlight": false,
       "image_tall": false,
       "image": "/media/misery-loops/turnaround.jpg",
@@ -136,7 +140,7 @@
     {
       "kicker": "Optional · closing the loop",
       "heading": "Back past the Three Poles",
-      "text": "From Redbank Dam, tracks lead north to Henry Bayly Drive and get you closer to your starting point. You can go over Colliers Hill past the [Three Poles](/three-poles/), or take the quicker track beside it, around the west side of the hill (about 1.5 km).\n\nFrom there, you can even cut north through the rifle range itself to Rifle Range Road, and end up at the start of the climb from there. Only go this way when the range isn't in use. These link tracks aren't on the route map above, but they're on the [Mudgee Trail Running map](/media/three-poles/mudgee-trail-running-map.pdf) (PDF).",
+      "text": "From Redbank Dam, tracks lead north to Henry Bayly Drive and get you closer to your starting point. You can go over Colliers Hill past the [Three Poles](/three-poles/), or take the quicker track beside it, around the west side of the hill (about 1.5 km).\n\nFrom there, you can even cut north through the old rifle range to Rifle Range Road, and end up at the start of the climb from there. The range is no longer in use, so it's safe to walk through. These link tracks aren't on the route map above, but they're on the [Mudgee Trail Running map](/media/three-poles/mudgee-trail-running-map.pdf) (PDF).",
       "highlight": false,
       "image_tall": false,
       "image": "/media/misery-loops/three-poles.jpg",
@@ -162,17 +166,12 @@
     {
       "icon": "compass",
       "heading": "Navigation",
-      "text": "The fire trails are easy to follow, but there are loads of tracks at the Common, and the turn off the fire trail south of Mount Misery is easy to miss. Carry a map or the GPX on your phone."
+      "text": "The fire trails are easy to follow, but there are loads of tracks at the Common, and the turn off the fire trail near the dinosaur is one to watch for. Carry a map or the GPX on your phone."
     },
     {
       "icon": "gate",
       "heading": "Private land",
-      "text": "The climb from Rifle Range Road crosses private property, so stay on the fire trail. South of Mount Misery, take the track off the fire trail to keep off private land."
-    },
-    {
-      "icon": "warning",
-      "heading": "Rifle range",
-      "text": "The shortcut to Rifle Range Road goes through the rifle range itself. Stay out if there's shooting, a red flag or a closed gate, and go around by road instead."
+      "text": "The climb from Rifle Range Road crosses private property, so stay on the fire trail. Heading for Redbank, take the track off the fire trail near the dinosaur to keep off private land."
     },
     {
       "icon": "warning",
