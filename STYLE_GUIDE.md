@@ -57,10 +57,10 @@ Every walk page follows this order. Keep the section names unchanged.
 
 1. **Hero:** full-screen photo, eyebrow (park or area), title and a one-sentence lede.
 2. **Quick facts card:** see section 5.
-3. **Intro paragraph:** two to three sentences on what makes the walk worth doing. It uses a drop cap.
+3. **Intro paragraph:** two to three sentences on what makes the walk worth doing.
 4. **01 Getting there:** one card per access option (for example "From Mudgee", "From the south"), plus a conditions note.
 5. **02 The walk:** a numbered timeline of stops, with the route map beside it.
-6. **Photo band (optional):** one full-width photo with a single italic line of text over it.
+6. **Photo band (optional):** one full-width photo with a single line of text over it.
 7. **03 Before you go:** safety and respect tips.
 8. **Footer:** a back link to all walks and a link to NPWS alerts.
 
@@ -135,7 +135,7 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 
 ### Typography
 
-- **Headings:** *Fraunces* (serif), weight 800. Use italic 400 for the emphasised word in the title (`<em>`).
+- **Headings:** *Overpass* (sans serif, based on highway sign lettering), weight 800, never italic. Titles are one weight and one colour: no italic or coloured words, and a plain "&".
 - **Body:** *Inter*, 17 px, line-height 1.7.
 - **Labels and kickers:** Inter 600, 0.72–0.78 rem, uppercase, letter-spacing 0.14–0.22 em.
 - Load both from Google Fonts. The `<link>` tag is in the reference page.
@@ -146,13 +146,13 @@ The palette is sandstone and eucalypt. Don't add bright blues, greens or purples
 |---|---|---|
 | Hero | `.hero` | Full-viewport photo, dark gradient at the bottom, slow zoom-in |
 | Facts panel | `.facts` | Overlaps the hero by 56 px, white card with shadow |
-| Section head | `.section-head` | Italic ochre number (01, 02…) above an h2 |
+| Section head | `.section-head` | Ochre number (01, 02…) above an h2 |
 | Access card | `.card` + `.tag` | Rust gradient bar on the left edge |
 | Info note | `.note` | Eucalypt tint, for conditions and alerts |
 | Timeline | `.timeline` / `.stop` / `.dot` | Dashed ochre line, numbered circles |
-| Stat pill | `.stat-pill` | Rounded tag with a bold Fraunces value |
+| Stat pill | `.stat-pill` | Rounded tag with a bold Overpass value |
 | Photo | `figure[data-full]` | Rounded corners, caption gradient, click to enlarge |
-| Photo band | `.band` | Full-width photo with an italic quote |
+| Photo band | `.band` | Full-width photo with a quote |
 | Tip | `.tip` + `.icon` | Gradient icon square, 24 px stroke icon |
 | Walk card (home page) | `.walk` | 4:3 photo, area tag, tags row, "Read the walk →" |
 

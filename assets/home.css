@@ -5,7 +5,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  h1,h2,h3{font-family:Overpass,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em}
   a{color:inherit}
 
   .hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
@@ -16,7 +16,6 @@
   .eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#ffd8b5;margin-bottom:1.2rem}
   .eyebrow::before{content:"";width:36px;height:2px;background:var(--ochre)}
   .hero h1{font-size:clamp(3rem,9vw,7rem);font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .hero h1 em{font-weight:400;color:#ffcf9f}
   .hero p{margin-top:1.2rem;max-width:52ch;font-size:clamp(1.05rem,1.6vw,1.25rem);color:rgba(255,255,255,.9)}
 
   section{width:min(1150px,92vw);margin:0 auto;padding:5rem 0 0}
