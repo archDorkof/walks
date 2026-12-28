@@ -203,7 +203,7 @@ In Pages CMS these go under **Route map**: Map image, GPX file, Printable map wi
 
 On the page, the walk then shows an interactive NSW topographic map with four buttons:
 - **Hide route** turns off the route, labels and caption, leaving the plain topo map
-- **View larger map** opens `route-map.jpg` over the page
+- **Full screen map** opens the interactive map full screen, with the route buttons under it (so does the button in the map's corner). Close it with **Exit full screen**, the cross or Esc
 - **Download PDF map** gives the route PDF while the route is shown, and the blank PDF while it's hidden
 - **Download GPX**
 

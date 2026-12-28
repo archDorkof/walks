@@ -159,7 +159,7 @@ function walkLd(w) {
 }
 
 // ---------- route map ----------
-// With a GPX file: an interactive NSW topo map with Hide route, PDF and GPX buttons.
+// With a GPX file: an interactive NSW topo map with Hide route, Full screen map, PDF and GPX buttons.
 // Without one: the static map image. Either way, download links for the files.
 // Name and colour of each of the GPX's <trk> elements, in order (for per-track buttons).
 // A track's colour comes from a gpx_style <color> (hex, as CalTopo writes it), if it has one.
@@ -195,7 +195,7 @@ function mapPanel(m) {
       </div>
       <div class="downloads">
         ${routeBtns}
-        ${m.image ? `<button type="button" class="gpx alt" data-full="${esc(m.image)}" data-alt="${esc(m.alt)}">View larger map</button>` : ''}
+        <button type="button" class="gpx alt full-btn">Full screen map</button>
         ${pdfBtn}
         ${m.hide_gpx_download ? '' : `<a class="gpx alt" href="${esc(m.gpx)}" download>Download GPX</a>`}
       </div>
@@ -215,13 +215,72 @@ const LEAFLET_CSS = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/a
 const LEAFLET_JS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>';
 
 // NSW Spatial Services topographic basemap (CC BY 4.0) + the GPX route in ochre.
-const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el => {
+const TOPO_JS = `// Full screen: the map panel (map and route buttons) fills the screen, from the button under the
+  // map or the one in its corner. iPhones can't make part of a page full screen, so there it
+  // fills the browser window instead. Returns a function that fits the map to the walk's bounds.
+  function fullScreen(map, el, panel) {
+    const btn = panel.querySelector('.full-btn');
+    const corner = L.DomUtil.create('button', 'full-corner leaflet-bar');
+    corner.type = 'button';
+    const Corner = L.Control.extend({ options: { position: 'topright' }, onAdd: () => { L.DomEvent.disableClickPropagation(corner); return corner; } });
+    new Corner().addTo(map);
+    let full = false, home = null, before = null, scrollY = 0, place = null;
+    const fitHome = () => map.fitBounds(home.bounds, { padding: [24, 24], animate: false });
+    const label = () => {
+      btn.textContent = full ? 'Exit full screen' : 'Full screen map';
+      corner.title = full ? 'Exit full screen' : 'Full screen map';
+      corner.setAttribute('aria-label', corner.title);
+      corner.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+        (full ? 'M6 6l12 12M18 6L6 18' : 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5') + '"/></svg>';
+    };
+    // The screen can change size in steps as it opens, so keep placing the map until it's touched.
+    new ResizeObserver(() => { map.invalidateSize({ animate: false }); if (place) place(); }).observe(el);
+    ['pointerdown', 'wheel', 'keydown'].forEach(e => el.addEventListener(e, () => { place = null; }, { capture: true, passive: true }));
+    const set = on => {
+      if (on === full) return;
+      full = on;
+      if (on) {
+        const centre = map.getCenter(), zoom = map.getZoom(), area = map.getBounds();
+        // Fit the whole walk, or the part being looked at if the map has been moved.
+        const moved = !home || zoom !== home.zoom || !centre.equals(home.centre);
+        before = { centre, zoom };
+        place = moved ? () => map.fitBounds(area, { animate: false }) : fitHome;
+        scrollY = window.scrollY;
+      } else {
+        const { centre, zoom } = before;
+        place = () => map.setView(centre, zoom, { animate: false });
+      }
+      panel.classList.toggle('full', on);
+      document.documentElement.classList.toggle('map-full', on);
+      on ? map.scrollWheelZoom.enable() : map.scrollWheelZoom.disable();
+      label();
+      if (!on) window.scrollTo({ top: scrollY, behavior: 'instant' });
+    };
+    const toggle = () => {
+      if (full) {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else set(false);
+      } else {
+        set(true);
+        panel.requestFullscreen?.().catch(() => {});
+      }
+    };
+    btn.addEventListener('click', toggle);
+    corner.addEventListener('click', toggle);
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && full && !document.fullscreenElement) set(false); });
+    label();
+    return bounds => { home = { bounds }; fitHome(); home.centre = map.getCenter(); home.zoom = map.getZoom(); };
+  }
+  document.querySelectorAll('.topo[data-gpx]').forEach(async el => {
     const map = L.map(el, { scrollWheelZoom: false });
     L.tileLayer('https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
       maxNativeZoom: 16, maxZoom: 18,
       attribution: '&copy; <a href="https://www.spatial.nsw.gov.au" target="_blank" rel="noopener">Spatial Services NSW</a>'
     }).addTo(map);
     map.setView([-33.2, 150.1], 13);
+    const panel = el.closest('.map-panel');
+    const fitted = fullScreen(map, el, panel);
     const xml = new DOMParser().parseFromString(await (await fetch(el.dataset.gpx)).text(), 'application/xml');
     const pts = el => [...el.querySelectorAll('trkpt, rtept')].map(p => [+p.getAttribute('lat'), +p.getAttribute('lon')]);
     // A track's own colour (gpx_style <color>, e.g. from CalTopo), else ochre.
@@ -245,9 +304,9 @@ const TOPO_JS = `document.querySelectorAll('.topo[data-gpx]').forEach(async el =
       L.circleMarker([+w.getAttribute('lat'), +w.getAttribute('lon')], /\\bstart\\b/.test(type) ? startStyle : { radius: 6, color: '#fff', weight: 2, fillColor: '#c4672d', fillOpacity: 1 })
         .bindTooltip(w.querySelector('name')?.textContent || '', { permanent: true, direction, offset, className: 'map-label' }).addTo(marks);
     });
-    const panel = el.closest('.map-panel'), pdf = panel.querySelector('.pdf-btn'), cap = panel.querySelector('.map-caption');
+    const pdf = panel.querySelector('.pdf-btn'), cap = panel.querySelector('.map-caption');
     const trackBtns = [...panel.querySelectorAll('.track-btn')];
-    if (lines.length) map.fitBounds(L.featureGroup([route, marks]).getBounds(), { padding: [24, 24] });
+    if (lines.length) fitted(L.featureGroup([route, marks]).getBounds());
     const showing = show => {
       if (pdf) pdf.href = show ? pdf.dataset.route : pdf.dataset.blank;
       if (cap) cap.style.visibility = show ? '' : 'hidden';

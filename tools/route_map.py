@@ -13,7 +13,7 @@ Inputs
 Outputs, into media/<slug>/
   <sheet>-route.pdf   the PDF with the route, start marker, waypoints and a footnote
   <slug>.gpx          the route as GPX (with waypoints), if the input was GeoJSON
-  route-map.jpg       a crop of the route PDF around the route, for "View larger map"
+  route-map.jpg       a crop of the route PDF around the route (the static map image)
   and it prints the route length.
 
 Georeferencing: the script finds the MGA grid lines itself, but needs to know which
