@@ -282,6 +282,13 @@ const TOPO_JS = `// Full screen: the map panel (map and route buttons) fills the
     map.setView([-33.2, 150.1], 13);
     const panel = el.closest('.map-panel');
     const fitted = fullScreen(map, el, panel);
+    // My location: the button in the corner and a short note at the bottom of the map.
+    let walkArea = null;
+    const note = L.DomUtil.create('div', 'here-note');
+    note.setAttribute('role', 'status');
+    const Note = L.Control.extend({ options: { position: 'bottomleft' }, onAdd: () => note });
+    new Note().addTo(map);
+    WalkLocate.add(map, { say: t => { note.textContent = t; }, walkBounds: () => walkArea, brief: true });
     const xml = new DOMParser().parseFromString(await (await fetch(el.dataset.gpx)).text(), 'application/xml');
     const pts = el => [...el.querySelectorAll('trkpt, rtept')].map(p => [+p.getAttribute('lat'), +p.getAttribute('lon')]);
     // A track's own colour (gpx_style <color>, e.g. from CalTopo), else ochre.
@@ -307,7 +314,7 @@ const TOPO_JS = `// Full screen: the map panel (map and route buttons) fills the
     });
     const pdf = panel.querySelector('.pdf-btn'), cap = panel.querySelector('.map-caption');
     const trackBtns = [...panel.querySelectorAll('.track-btn')];
-    if (lines.length) fitted(L.featureGroup([route, marks]).getBounds());
+    if (lines.length) { walkArea = L.featureGroup([route, marks]).getBounds(); fitted(walkArea); }
     const showing = show => {
       if (pdf) pdf.href = show ? pdf.dataset.route : pdf.dataset.blank;
       if (cap) cap.style.visibility = show ? '' : 'hidden';
@@ -397,6 +404,7 @@ ${FAVICONS}
 ${ANALYTICS}
 ${FONTS}
 ${w.map && w.map.gpx ? LEAFLET_CSS : ''}
+${w.map && w.map.gpx ? '<link rel="stylesheet" href="/assets/locate.css">' : ''}
 <link rel="stylesheet" href="/assets/walk.css">
 </head>
 <body>
@@ -495,6 +503,7 @@ ${w.band && w.band.image ? `<div class="band reveal">
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 </script>
 ${w.map && w.map.gpx ? `${LEAFLET_JS}
+<script src="/assets/locate.js"></script>
 <script>
   ${TOPO_JS}
 </script>` : ''}
@@ -699,6 +708,7 @@ ${FAVICONS}
 ${ANALYTICS}
 ${FONTS}
 ${LEAFLET_CSS}
+<link rel="stylesheet" href="/assets/locate.css">
 <link rel="stylesheet" href="/assets/map.css">
 </head>
 <body>
@@ -749,6 +759,7 @@ ${places.length ? `
 <script id="walk-data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script id="place-data" type="application/json">${JSON.stringify(places).replace(/</g, '\\u003c')}</script>
 ${LEAFLET_JS}
+<script src="/assets/locate.js"></script>
 <script src="/assets/map.js"></script>
 </body>
 </html>
