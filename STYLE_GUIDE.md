@@ -201,8 +201,9 @@ Every walk uses the same map format, set up as on Mercurys Boot. Each walk's `me
 
 In Pages CMS these go under **Route map**: Map image, GPX file, Printable map with route, Printable map without route.
 
-On the page, the walk then shows an interactive NSW topographic map with four buttons:
+On the page, the walk then shows an interactive NSW topographic map with five buttons:
 - **Hide route** turns off the route, labels and caption, leaving the plain topo map
+- **Full screen map** opens the interactive map full screen, with the route buttons under it (so does the button in the map's corner). Close it with **Exit full screen**, the cross or Esc
 - **View larger map** opens `route-map.jpg` over the page
 - **Download PDF map** gives the route PDF while the route is shown, and the blank PDF while it's hidden
 - **Download GPX**
