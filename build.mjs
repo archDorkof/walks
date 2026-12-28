@@ -196,6 +196,7 @@ function mapPanel(m) {
       <div class="downloads">
         ${routeBtns}
         <button type="button" class="gpx alt full-btn">Full screen map</button>
+        ${m.image ? `<button type="button" class="gpx alt" data-full="${esc(m.image)}" data-alt="${esc(m.alt)}">View larger map</button>` : ''}
         ${pdfBtn}
         ${m.hide_gpx_download ? '' : `<a class="gpx alt" href="${esc(m.gpx)}" download>Download GPX</a>`}
       </div>

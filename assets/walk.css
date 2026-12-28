@@ -265,4 +265,4 @@
   .map-panel.full .topo{flex:1;height:auto;min-height:0;border-radius:0}
   .map-panel.full .map-caption{padding:.5rem 12px 0}
   .map-panel.full .downloads{margin:0;padding:10px 12px}
-  .map-panel.full a.gpx{display:none}
+  .map-panel.full a.gpx,.map-panel.full [data-full]{display:none}
