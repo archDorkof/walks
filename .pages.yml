@@ -16,7 +16,10 @@ content:
     view:
       fields: [title, area, published]
       primary: title
-      sort: order
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: title
         label: Title
