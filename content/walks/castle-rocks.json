@@ -1,0 +1,175 @@
+{
+  "title": "Munghorn Gap to Castle Rocks",
+  "slug": "castle-rocks",
+  "published": true,
+  "order": 11,
+  "area": "Munghorn Gap Nature Reserve",
+  "lede": "A classic walk on wide, sandy tracks through the bush, with a spectacular view over sandstone pagodas at the end.",
+  "description": "Munghorn Gap to Castle Rocks: an 8.5 km return walk on wide, sandy tracks in Munghorn Gap Nature Reserve, north-east of Mudgee, with a big view over sandstone pagodas at the end.",
+  "hero_image": "/media/castle-rocks/pagodas-at-castle-rocks.jpg",
+  "hero_alt": "Layered grey sandstone ledges and low pagodas at Castle Rocks, with gums and native pines growing between them and a walker in blue leaning on a rock",
+  "card": {
+    "area_tag": "Munghorn Gap",
+    "image": "/media/castle-rocks/pagodas-at-castle-rocks.jpg",
+    "image_alt": "Layered grey sandstone ledges and low pagodas at Castle Rocks, with gums and native pines growing between them and a walker in blue leaning on a rock",
+    "blurb": "A classic, fairly easy walk on wide, sandy tracks. There are no views on the way out, then a spectacular one from the rocks at the end.",
+    "tags": [
+      "8.5 km return",
+      "Sandstone pagodas",
+      "Wildflowers"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Region",
+      "value": "Munghorn Gap Nature Reserve, north-east of Mudgee"
+    },
+    {
+      "label": "Distance",
+      "value": "8.5 km return"
+    },
+    {
+      "label": "Time",
+      "value": "2 hrs"
+    },
+    {
+      "label": "Grade",
+      "value": "Grade 2 · Moderate"
+    },
+    {
+      "label": "Walk type",
+      "value": "Track; Return"
+    },
+    {
+      "label": "Highlights",
+      "value": "Castle Rocks, sandstone pagodas, wildlife, wildflowers"
+    },
+    {
+      "label": "Map",
+      "value": "Munghorn 8833-2S 1:25,000"
+    },
+    {
+      "label": "Best season",
+      "value": "Autumn–spring"
+    }
+  ],
+  "intro": "This is a classic walk close to Mudgee. The tracks are wide and sandy and the going is quite easy. You won't get any views on the way out, but you may see wildlife and flowers, and the view from Castle Rocks at the end is spectacular.",
+  "getting_there": {
+    "intro": "The walk starts at the Castle Rocks walk carpark on Wollar Road, in Munghorn Gap Nature Reserve.",
+    "options": [
+      {
+        "tag": "From Mudgee",
+        "heading": "Castle Rocks walk carpark",
+        "text": "Take Wollar Road north-east to Munghorn Gap. The carpark is on the right at the top of the gap (Munghorn GR 657 102). If you reach the sharp left-hand bend at Moolarben picnic area, you've gone a bit under 2 km too far."
+      }
+    ],
+    "note": "The reserve can close because of poor weather or fire danger. Check [NPWS alerts](https://www.nationalparks.nsw.gov.au/visit-a-park/parks/munghorn-gap-nature-reserve/local-alerts) before you go."
+  },
+  "walk_intro": "The track heads south-east from the carpark, then east, then south to Castle Rocks. It's about 4.3 km each way, and you come back the same way.\n\nThere are two short loop walks nearby if you want to see more of the reserve: see [Munghorn Gap Loops](https://walks.mawt.info/munghorn-gap).",
+  "stops": [
+    {
+      "kicker": "Start",
+      "heading": "Castle Rocks walk carpark",
+      "text": "Follow the wide, sandy track south-east into the bush. It's close to level, so you can settle into an easy pace.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "The first 2 km",
+      "heading": "Through the bush",
+      "text": "There are no views along here, so look closer in. You may see wildlife on the track, such as this emu.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "/media/castle-rocks/emu-on-the-track.jpg",
+      "image_alt": "An emu standing side-on across a wide, sandy track with dappled shade and scrub behind",
+      "caption": "An emu on the track at Munghorn Gap"
+    },
+    {
+      "kicker": "About 2–3 km",
+      "heading": "East along the range",
+      "text": "The track swings east for about a kilometre, then turns south. Keep an eye out for flowers beside the track.",
+      "highlight": false,
+      "image_tall": true,
+      "image": "/media/castle-rocks/donkey-orchid.jpg",
+      "image_alt": "A yellow donkey orchid with brown blotches, several flowers on one green stem, growing among low scrub",
+      "caption": "A donkey orchid in flower"
+    },
+    {
+      "kicker": "About 3.8 km",
+      "heading": "The fork",
+      "text": "The topo map shows the track splitting here (Munghorn GR 678 082). Keep right, heading south-west. It's about 500 m to the rocks.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "Highlight · about 4.3 km",
+      "heading": "Castle Rocks",
+      "text": "This is what you came for. The rocks look out over the bush in every direction, with sandstone pagodas poking up through the trees. Find a ledge, have a break and take it all in.",
+      "highlight": true,
+      "image_tall": false,
+      "image": "/media/castle-rocks/castle-rocks-panorama.jpg",
+      "image_alt": "A wide panorama from Castle Rocks: layered sandstone in the foreground, with pagodas rising out of bushland that stretches to low hills on the horizon",
+      "caption": "The view from Castle Rocks"
+    },
+    {
+      "kicker": "Finish · 8.5 km",
+      "heading": "Back the same way",
+      "text": "Retrace your steps to the carpark. Keep left where the track from the rocks meets the other one.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    }
+  ],
+  "map": {
+    "image": "/media/castle-rocks/route-map.jpg",
+    "alt": "Topographic map of the track from the carpark on Wollar Road at Munghorn Gap, heading south-east, east and then south to Castle Rocks",
+    "caption": "Approximate route in orange. Base map: Munghorn 8833-2S topographic map.",
+    "gpx": "/media/castle-rocks/castle-rocks.gpx",
+    "pdf": "/media/castle-rocks/munghorn-route.pdf",
+    "pdf_blank": "/media/castle-rocks/munghorn-blank.pdf"
+  },
+  "band": {
+    "image": "",
+    "quote": ""
+  },
+  "tips": [
+    {
+      "icon": "sun",
+      "heading": "Heat",
+      "text": "It can get hot in summer. Go early, or save it for a cooler day."
+    },
+    {
+      "icon": "water",
+      "heading": "Water",
+      "text": "There's no drinking water in the reserve, so bring all you need."
+    },
+    {
+      "icon": "warning",
+      "heading": "Cliffs",
+      "text": "Take care on the ledges at Castle Rocks, especially with kids or when the rock is wet."
+    },
+    {
+      "icon": "compass",
+      "heading": "Navigation",
+      "text": "The walk follows wide, sandy tracks. Carry the map or the GPX on your phone for the fork near the end."
+    },
+    {
+      "icon": "hand",
+      "heading": "Respect the Country",
+      "text": "This is Wiradjuri Country, and the reserve is an important place for Wiradjuri people. Look, but don't touch. Leave no trace."
+    },
+    {
+      "icon": "phone",
+      "heading": "Tell someone",
+      "text": "Leave your plans with someone. Phone reception is limited in the reserve, so carry a PLB if you have one."
+    }
+  ]
+}
