@@ -208,6 +208,8 @@ On the page, the walk then shows an interactive NSW topographic map with five bu
 - **Download PDF map** gives the route PDF while the route is shown, and the blank PDF while it's hidden
 - **Download GPX**
 
+The target button in the map's corner shows the reader's own location as a blue dot and follows them as they walk. It works on every walk with a GPX file, with nothing to add.
+
 Rules:
 - Draw the route in orange (to match `--ochre`).
 - The caption must name the map sheet and say the route is approximate: *Approximate route in orange. Base map: Ben Bullen 8931-4S topographic map.*

@@ -266,3 +266,12 @@
   .map-panel.full .map-caption{padding:.5rem 12px 0}
   .map-panel.full .downloads{margin:0;padding:10px 12px}
   .map-panel.full a.gpx,.map-panel.full [data-full]{display:none}
+
+  /* My location on the walk map (assets/locate.css has the button and dot) */
+  .topo .locate-btn{width:40px;height:40px;padding:0;background-clip:padding-box}
+  .topo .leaflet-bottom.leaflet-left{right:0}
+  .here-note{
+    max-width:calc(100% - 20px);margin:0 10px 24px !important;padding:.35rem .75rem;border-radius:12px;background:rgba(255,250,242,.95);
+    box-shadow:0 2px 8px rgba(60,30,10,.3);font:500 .8rem/1.35 Inter,sans-serif;color:var(--ink)
+  }
+  .here-note:empty{display:none}

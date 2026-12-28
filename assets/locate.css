@@ -1,0 +1,21 @@
+  /* My location button, blue dot and map popups: shared by the planning map and the walk pages. */
+  .locate-btn{width:34px;height:34px;background:#fff;cursor:pointer;display:grid;place-items:center;border:2px solid rgba(0,0,0,.2) !important}
+  .locate-btn:hover{background:#f4f4f4}
+  .locate-btn svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:2}
+  .locate-btn.searching svg{stroke:#1f6fb2;animation:locate-blink 1s ease-in-out infinite}
+  .locate-btn.active svg{stroke:#1f6fb2}
+  .locate-btn.following svg circle:first-child{fill:#1f6fb2}
+  @keyframes locate-blink{50%{opacity:.3}}
+  /* My location: a blue dot with a soft pulse */
+  .here-dot span{position:relative;display:block;width:16px;height:16px;margin:3px;border-radius:50%;background:#1f6fb2;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+  .here-dot span::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #1f6fb2;animation:here-pulse 2s ease-out infinite}
+  @keyframes here-pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.here-dot span::after,.locate-btn.searching svg{animation:none}}
+  .walk-pop .leaflet-popup-content-wrapper{border-radius:12px;background:#fffaf2}
+  .walk-pop .leaflet-popup-tip{background:#fffaf2}
+  .walk-pop .leaflet-popup-content{margin:.75rem 1rem;font:400 .85rem/1.4 Inter,sans-serif;display:flex;flex-direction:column;gap:.15rem;min-width:150px}
+  .walk-pop strong{font:700 1.05rem/1.2 Overpass,system-ui,sans-serif;color:var(--ink)}
+  .walk-pop .area{font-size:.82rem;font-weight:600;color:var(--ochre-deep)}
+  .walk-pop span{color:var(--ink-soft)}
+  .walk-pop a{margin-top:.3rem;font-weight:600;color:var(--ochre-deep);text-decoration:none}
+  .walk-pop a:hover{text-decoration:underline}
