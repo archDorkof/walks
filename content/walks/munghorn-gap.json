@@ -1,0 +1,182 @@
+{
+  "title": "Munghorn Gap Loops",
+  "slug": "munghorn-gap",
+  "published": true,
+  "order": 10,
+  "area": "Munghorn Gap Nature Reserve",
+  "lede": "Two short loop walks through eucalypt and Callitris pine woodland, where the Great Dividing Range dips to one of its lowest points.",
+  "description": "Two loop walks in Munghorn Gap Nature Reserve, north-east of Mudgee: a 2.1 km Short Loop and a 3.8 km Long Loop through eucalypt and Callitris pine woodland on the Great Dividing Range.",
+  "hero_image": "/media/munghorn-gap/sandstone-overhang.jpg",
+  "hero_alt": "A sandstone overhang with a hollowed-out, honey-coloured underside, above lichen-covered rock and beside a pale gum tree under a blue sky",
+  "card": {
+    "area_tag": "Munghorn Gap",
+    "image": "/media/munghorn-gap/sandstone-overhang.jpg",
+    "image_alt": "A sandstone overhang with a hollowed-out, honey-coloured underside, above lichen-covered rock and beside a pale gum tree under a blue sky",
+    "blurb": "Two short loops where the Great Dividing Range dips low and the plants and animals of the mountains meet those of the western plains.",
+    "tags": [
+      "Two loops",
+      "2.1 km or 3.8 km",
+      "Woodland"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Region",
+      "value": "Munghorn Gap Nature Reserve, north-east of Mudgee"
+    },
+    {
+      "label": "Distance",
+      "value": "Short Loop 2.1 km; Long Loop 3.8 km"
+    },
+    {
+      "label": "Time",
+      "value": "1–2 hrs each"
+    },
+    {
+      "label": "Grade",
+      "value": "Grade 2 · Moderate"
+    },
+    {
+      "label": "Walk type",
+      "value": "Track, hard to follow in places; Loop"
+    },
+    {
+      "label": "Highlights",
+      "value": "Sandstone overhangs, wildflowers, eucalypt and Callitris pine woodland"
+    },
+    {
+      "label": "Map",
+      "value": "Munghorn 8833-2S 1:25,000"
+    }
+  ],
+  "intro": "Munghorn Gap is a good spot for a short, satisfying walk with interesting rocks, plants and animals along the way. The reserve sits on the Great Dividing Range at one of its lowest points, so it's a crossroads where the plants and animals of the moist eastern mountains meet the drier species of the western plains. The result is a real mix of vegetation, mostly hardy eucalypts and Callitris pine woodland.",
+  "getting_there": {
+    "intro": "Both loops are on the eastern side of Wollar Road in Munghorn Gap Nature Reserve. Park at Moolarben picnic area for either one.",
+    "options": [
+      {
+        "tag": "Short Loop",
+        "heading": "Moolarben picnic area",
+        "text": "From Mudgee, take Wollar Road north-east through Munghorn Gap. Park at Moolarben picnic area, at the sharp left-hand bend a bit under 2 km past the Castle Rocks walk carpark (Munghorn GR 668 113). The loop starts right there."
+      },
+      {
+        "tag": "Long Loop",
+        "heading": "North of the picnic area",
+        "text": "Park at Moolarben picnic area too. The loop starts on the flat about 800 m to the north-east (Munghorn GR 672 120), so allow extra time and distance to get there and back."
+      }
+    ],
+    "note": "The reserve can close because of poor weather or fire danger. Check [NPWS alerts](https://www.nationalparks.nsw.gov.au/visit-a-park/parks/munghorn-gap-nature-reserve/local-alerts) before you go."
+  },
+  "walk_intro": "Do one loop, or both in a day. The **Short Loop** (2.1 km) goes up one side of a small gully and back down the other. The **Long Loop** (3.8 km) follows the flat north, then climbs onto the higher ground to the east. Both are described clockwise. Use the buttons on the map to show or hide each one. The tracks may be difficult to follow, so keep an eye on the map. The Long Loop may also be overgrown and hard to complete, so pick the Short Loop if you're not sure.",
+  "stops": [
+    {
+      "kicker": "Short Loop · start",
+      "heading": "Moolarben picnic area",
+      "text": "Head south-east from the picnic area. After about 200 m the track splits. Keep left and climb steadily east through the bush.",
+      "highlight": false,
+      "image_tall": true,
+      "image": "/media/munghorn-gap/triggerplants.jpg",
+      "image_alt": "Small pink four-petalled flowers on thin stems above green, needle-leaved plants, with fallen branches behind",
+      "caption": "Triggerplants in flower at Munghorn Gap"
+    },
+    {
+      "kicker": "Short Loop · about 900 m",
+      "heading": "Top of the Short Loop",
+      "text": "The track levels out at the eastern end of the loop, about 65 m above the start. It swings south here and winds around the head of the gully.",
+      "highlight": true,
+      "image_tall": true,
+      "image": "/media/munghorn-gap/sandstone-overhang.jpg",
+      "image_alt": "A sandstone overhang with a hollowed-out, honey-coloured underside, above lichen-covered rock and beside a pale gum tree under a blue sky",
+      "caption": "A sandstone overhang at Munghorn Gap"
+    },
+    {
+      "kicker": "Short Loop · 2.1 km",
+      "heading": "Back down the south side",
+      "text": "Follow the southern side of the gully down to the split, then retrace your steps to the picnic area.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "Long Loop · start",
+      "heading": "North along the flat",
+      "text": "From the start, the track heads north-west, then north along the edge of the flat. After about 600 m you pass the spot where the loop comes back in. Keep going north.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "Long Loop · about 1.2 km",
+      "heading": "The climb",
+      "text": "The track turns east and leaves the flat, gaining about 70 m over the next 500 m or so.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "Long Loop · about 1.7–2.5 km",
+      "heading": "Along the top",
+      "text": "The track stays fairly level as it curves south-east through the woodland, then turns back to the west. If the track disappears into the scrub, turn around and go back the way you came.",
+      "highlight": true,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    },
+    {
+      "kicker": "Long Loop · 3.8 km",
+      "heading": "Down to the flat",
+      "text": "The track drops west off the high ground, close to a small cliffline marked on the topo map. It meets the track you came in on, and it's about 600 m back to the start.",
+      "highlight": false,
+      "image_tall": false,
+      "image": "",
+      "image_alt": "",
+      "caption": ""
+    }
+  ],
+  "map": {
+    "image": "/media/munghorn-gap/route-map.jpg",
+    "alt": "Topographic map of two separate loop walks east of Wollar Road in Munghorn Gap Nature Reserve: the Short Loop starting at Moolarben picnic area on a bend in the road, and the larger Long Loop starting on the flat to the north",
+    "caption": "Approximate routes: Short Loop in orange, Long Loop in purple. Base map: Munghorn 8833-2S topographic map.",
+    "gpx": "/media/munghorn-gap/munghorn-gap.gpx",
+    "pdf": "/media/munghorn-gap/munghorn-route.pdf",
+    "pdf_blank": "/media/munghorn-gap/munghorn-blank.pdf",
+    "track_buttons": true
+  },
+  "band": {
+    "image": "",
+    "quote": ""
+  },
+  "tips": [
+    {
+      "icon": "compass",
+      "heading": "Navigation",
+      "text": "The tracks may be difficult to follow, and the Long Loop may be overgrown and hard to complete. Carry a map and compass, or the GPX on your phone, and check where you are as you go."
+    },
+    {
+      "icon": "warning",
+      "heading": "Cliffs",
+      "text": "The topo map marks small clifflines near both loops. Take care near any edges, especially if you lose the track."
+    },
+    {
+      "icon": "water",
+      "heading": "Water",
+      "text": "There's no drinking water in the reserve, so bring all you need."
+    },
+    {
+      "icon": "hand",
+      "heading": "Respect the Country",
+      "text": "This is Wiradjuri Country, and the reserve is an important place for Wiradjuri people. Look, but don't touch. Leave no trace."
+    },
+    {
+      "icon": "phone",
+      "heading": "Tell someone",
+      "text": "Leave your plans with someone. Phone reception is limited in the reserve, so carry a PLB if you have one."
+    }
+  ]
+}
